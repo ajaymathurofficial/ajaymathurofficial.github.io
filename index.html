@@ -3,616 +3,892 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ajay Mathur — Freelance Web Developer & WordPress Specialist</title>
-  <meta name="description" content="Ajay Mathur — Freelance WordPress Developer, Shopify Developer, AWS Deployment Specialist and Website Migration Expert based in New Delhi, India.">
-  <meta name="keywords" content="Ajay Mathur, WordPress developer India, Shopify developer, AWS deployment, website migration, web developer">
+  <title>Ajay Mathur — Custom Web Engineer &amp; Cloud Architect</title>
+  <meta name="description" content="Ajay Mathur — Independent web engineer in New Delhi crafting custom websites, interactive user experiences, bespoke PHP &amp; MySQL platforms, and resilient AWS cloud deployments.">
   <meta name="author" content="Ajay Mathur">
-  <meta property="og:title" content="Ajay Mathur — Freelance Web Developer">
-  <meta property="og:description" content="WordPress Developer · Shopify Developer · AWS Deployment Specialist · Website Migration & Optimization Expert">
+  <meta name="theme-color" content="#07090e">
+  <meta property="og:title" content="Ajay Mathur — Custom Web Engineer &amp; Cloud Architect">
+  <meta property="og:description" content="Bespoke custom websites, interactive motion interfaces, full-stack platforms, and auto-scaling AWS infrastructure.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ajaymathurofficial.github.io/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ajay Mathur — Freelance Web Developer">
+  <meta name="twitter:title" content="Ajay Mathur — Custom Web Engineer &amp; Cloud Architect">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://api.microlink.io">
-  <link rel="dns-prefetch" href="https://api.microlink.io">
-  <link rel="stylesheet" href="css/main.css?v=1.0.1">
-  <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/mobile.css">
-  <link rel="apple-touch-icon" sizes="57x57" href="favicon.ico/apple-icon-57x57.png">
-  <link rel="apple-touch-icon" sizes="60x60" href="favicon.ico/apple-icon-60x60.png">
-  <link rel="apple-touch-icon" sizes="72x72" href="favicon.ico/apple-icon-72x72.png">
-  <link rel="apple-touch-icon" sizes="76x76" href="favicon.ico/apple-icon-76x76.png">
-  <link rel="apple-touch-icon" sizes="114x114" href="favicon.ico/apple-icon-114x114.png">
-  <link rel="apple-touch-icon" sizes="120x120" href="favicon.ico/apple-icon-120x120.png">
-  <link rel="apple-touch-icon" sizes="144x144" href="favicon.ico/apple-icon-144x144.png">
-  <link rel="apple-touch-icon" sizes="152x152" href="favicon.ico/apple-icon-152x152.png">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="apple-touch-icon" sizes="180x180" href="favicon.ico/apple-icon-180x180.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="favicon.ico/android-icon-192x192.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.ico/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="favicon.ico/favicon-96x96.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon.ico/favicon-16x16.png">
-  <link rel="manifest" href="favicon.ico/manifest.json">
-  <meta name="msapplication-TileColor" content="#100e0d">
-  <meta name="msapplication-TileImage" content="favicon.ico/ms-icon-144x144.png">
-  <meta name="theme-color" content="#100e0d">
   <link rel="shortcut icon" href="favicon.ico/favicon.ico" type="image/x-icon">
+
+  <link rel="stylesheet" href="css/studio.css?v=2.0.0">
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <div id="cursor-dot" aria-hidden="true"></div>
-  <div id="cursor-ring" aria-hidden="true"></div>
-  <div id="scroll-progress" aria-hidden="true"></div>
+  <!-- Atmospheric film grain & warm obsidian lighting -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__orb ambient__orb--one"></div>
+    <div class="ambient__orb ambient__orb--two"></div>
+    <canvas id="bg-canvas" class="bg-canvas"></canvas>
+  </div>
 
-  <!-- ══ FLOATING NAV ══════════════════════════════════════ -->
-  <header id="site-header" class="header" role="banner">
-    <div class="header__inner">
+  <!-- Top scroll progress hairline -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail__bar" id="scroll-progress"></div>
+  </div>
 
-      <a href="index.html" class="logo" aria-label="Ajay Mathur — Home">
-        <img src="logo.svg?v=1.0.1" alt="Ajay Mathur Logo" class="logo__img">
-      </a>
+  <!-- Editorial cursor (fine pointers) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-badge" id="cursor-badge" aria-hidden="true">
+    <span class="cursor-badge__label" id="cursor-label"></span>
+  </div>
 
-      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav id="nav-menu" class="nav" role="navigation" aria-label="Main navigation">
-        <ul class="nav__list" role="list">
-          <li><a href="#services" class="nav__link">Services</a></li>
-          <li><a href="#work"     class="nav__link">Work</a></li>
-          <li><a href="#contact"  class="nav__link">Contact</a></li>
-        </ul>
-        <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="nav__cta" data-magnetic>
-          Start on WhatsApp
-        </a>
-      </nav>
-    </div>
+  <!-- Compact mobile header -->
+  <header class="mobile-topbar">
+    <a href="#overview" class="wordmark">Ajay Mathur<span class="wordmark__dot">.</span></a>
+    <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="mobile-topbar__cta">Let’s Talk</a>
   </header>
 
-  <main id="main-content">
+  <div class="studio">
 
-    <!-- ══ MAIN LAYOUT: Sticky Sidebar + Scrolling Content ══ -->
-    <div class="home-wrapper">
+    <!-- ════════════════════════════════════════════════════════════════════
+         LEFT STICKY EDITORIAL RAIL
+         ════════════════════════════════════════════════════════════════════ -->
+    <aside class="rail" aria-label="Profile and navigation">
+      <div class="rail__head">
+        <a href="#overview" class="wordmark">Ajay Mathur<span class="wordmark__dot">.</span></a>
+        <span class="avail"><span class="avail__dot" aria-hidden="true"></span>Available</span>
+      </div>
 
-      <!-- LEFT — Sticky Sidebar -->
-      <aside class="home-sidebar" aria-label="Profile sidebar">
-
-        <!-- Portrait -->
-        <div class="sidebar-portrait reveal-scale">
-          <img
-            src="profile.png"
-            alt="Ajay Mathur — Freelance Web Developer & Systems Engineer, New Delhi"
-            class="sidebar-portrait__img"
-            width="480" height="640"
-            loading="eager"
-            fetchpriority="high"
-          >
+      <div class="rail__portrait">
+        <span class="bracket bracket--tl" aria-hidden="true"></span>
+        <span class="bracket bracket--br" aria-hidden="true"></span>
+        <img
+          src="profile.png"
+          alt="Portrait of Ajay Mathur, Custom Web Engineer and Cloud Architect"
+          class="rail__img"
+          width="480"
+          height="640"
+          fetchpriority="high"
+        >
+        <div class="rail__portrait-meta">
+          <span class="rail__role">Custom Web Engineer<br>&amp; Cloud Architect</span>
+          <span class="rail__coords">28.61°N · 77.21°E</span>
         </div>
+      </div>
 
-        <!-- Name + status -->
-        <div class="sidebar-info reveal reveal-delay-1">
-          <div class="status-pill" style="margin-bottom: 0.6rem;">
-            <span class="status-pill__dot" aria-hidden="true"></span>
-            Available for projects
-          </div>
-          <p class="sidebar-info__name">Ajay Mathur</p>
-          <p class="sidebar-info__role">
-            Freelance Web Developer<br>
-            Websites · Custom PHP Solutions · Hosting & Support
-          </p>
-        </div>
+      <nav class="rail__nav" aria-label="Sections">
+        <a href="#overview" class="rail__link is-active" aria-current="true">
+          <span class="rail__link-num">01</span>
+          <span class="rail__link-label">Overview</span>
+          <span class="rail__link-bar" aria-hidden="true"></span>
+        </a>
+        <a href="#capabilities" class="rail__link">
+          <span class="rail__link-num">02</span>
+          <span class="rail__link-label">Capabilities</span>
+          <span class="rail__link-bar" aria-hidden="true"></span>
+        </a>
+        <a href="#work" class="rail__link">
+          <span class="rail__link-num">03</span>
+          <span class="rail__link-label">Selected Work</span>
+          <span class="rail__link-bar" aria-hidden="true"></span>
+        </a>
+        <a href="#process" class="rail__link">
+          <span class="rail__link-num">04</span>
+          <span class="rail__link-label">Process</span>
+          <span class="rail__link-bar" aria-hidden="true"></span>
+        </a>
+        <a href="#contact" class="rail__link">
+          <span class="rail__link-num">05</span>
+          <span class="rail__link-label">Contact</span>
+          <span class="rail__link-bar" aria-hidden="true"></span>
+        </a>
+      </nav>
 
-        <!-- Social links -->
-        <div class="sidebar-socials reveal reveal-delay-2" data-stagger>
-          <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="sidebar-socials__link" aria-label="WhatsApp">
+      <div class="rail__foot">
+        <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="rail__cta" data-magnetic>
+          <span>Start a Project</span>
+          <span class="rail__cta-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="rail__social-row">
+          <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="rail__social" aria-label="WhatsApp">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.488 2.01 14.039.989 11.996.989c-5.445 0-9.873 4.38-9.877 9.808-.002 1.76.471 3.478 1.37 4.98L2.45 21.03l4.197-1.876zm13.14-5.32c-.31-.156-1.834-.905-2.116-1.008-.28-.102-.486-.156-.69.156-.202.312-.782 1.008-.958 1.213-.177.205-.353.23-.663.074-.31-.156-1.31-.483-2.497-1.543-.923-.824-1.547-1.842-1.728-2.154-.18-.312-.02-.48.136-.635.14-.14.31-.36.467-.54.155-.18.207-.312.31-.52.103-.208.052-.39-.026-.546-.078-.156-.69-1.664-.945-2.277-.25-.598-.5-.517-.69-.527l-.59-.01c-.204 0-.537.077-.818.384-.28.307-1.074 1.05-1.074 2.56 0 1.51 1.1 2.969 1.253 3.176.153.208 2.164 3.303 5.242 4.634.733.317 1.306.507 1.75.648.736.234 1.407.2 1.936.12.59-.09 1.834-.75 2.09-1.474.256-.723.256-1.344.18-1.474-.077-.13-.28-.208-.59-.364z"/></svg>
-            WhatsApp
+            WA
           </a>
-          <a href="https://www.linkedin.com/in/ajay-mathur-03a626254/" target="_blank" rel="noopener noreferrer" class="sidebar-socials__link" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/in/ajay-mathur-03a626254/" target="_blank" rel="noopener noreferrer" class="rail__social" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
+            IN
           </a>
-          <a href="mailto:mailtomathurajay@gmail.com" class="sidebar-socials__link" aria-label="Email">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
-            Email
+          <a href="mailto:mailtomathurajay@gmail.com" class="rail__social" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 014.5 3h15A2.5 2.5 0 0122 5.5v13a2.5 2.5 0 01-2.5 2.5h-15A2.5 2.5 0 012 18.5v-13zm2.1-.5L12 11.4 19.9 5H4.1zm15.9 2.2l-7.4 6a1 1 0 01-1.2 0L4 7.2V18.5c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V7.2z"/></svg>
+            Mail
           </a>
         </div>
+        <div class="rail__clock">
+          <span>New Delhi, India</span>
+          <time id="local-time">--:--:-- IST</time>
+        </div>
+      </div>
+    </aside>
 
-        <!-- Location & Live Clock -->
-        <p class="reveal reveal-delay-3" style="font-size: 0.72rem; color: var(--ink-4); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 400; line-height: 1.6;">
-          New Delhi, India · GMT +5:30<br>
-          Local Time: <span id="local-time" class="footer__live-time" style="color: var(--ink-3);">--:--:--</span>
-        </p>
+    <!-- ════════════════════════════════════════════════════════════════════
+         RIGHT SCROLLING EDITORIAL GALLERY
+         ════════════════════════════════════════════════════════════════════ -->
+    <main id="main" class="canvas">
 
-      </aside>
+      <!-- ── 01 OVERVIEW / HERO ─────────────────────────────────────────── -->
+      <section id="overview" class="band hero" aria-labelledby="hero-heading">
+        <div class="hero__top">
+          <span class="eyebrow">Independent Web Studio · Est. 2020</span>
+          <span class="hero__stamp">Edition 2026 / IN</span>
+        </div>
 
-      <!-- RIGHT — Scrolling content column -->
-      <div class="home-content">
-
-        <!-- BIO / INTRO -->
-        <section class="home-bio" aria-labelledby="bio-heading">
-          <p class="sec-label reveal">Web Developer & Systems Engineer</p>
-          <h1 id="bio-heading" class="home-bio__heading reveal reveal-delay-1">
-            Websites<br>
-            <em>that help</em><br>
-            <span class="highlight">businesses grow.</span>
+        <div class="hero__body">
+          <h1 id="hero-heading" class="hero__title">
+            <span class="mask-line"><span class="mask-line__inner">I engineer</span></span>
+            <span class="mask-line"><span class="mask-line__inner hero__serif">unforgettable</span></span>
+            <span class="mask-line"><span class="mask-line__inner">custom websites<span class="hero__period">.</span></span></span>
           </h1>
-          <p class="home-bio__lead reveal reveal-delay-2">
-            I'm Ajay Mathur, a freelance web developer from Delhi. I build business websites, custom PHP solutions, landing pages, and e-commerce stores that are fast, easy to manage, and mobile-friendly.
-          </p>
 
-          <!-- STATS ROW — Sawad pattern: +N / LABEL pairs -->
-          <div class="home-stats reveal reveal-delay-3">
-            <div class="home-stat">
-              <span class="home-stat__num">+5</span>
-              <span class="home-stat__label">Years of<br>Experience</span>
+          <div class="hero__sub">
+            <div class="rotator" aria-label="Specialties">
+              <span class="rotator__prefix">Focused on</span>
+              <span class="rotator__window">
+                <span class="rotator__track" id="rotator-track">
+                  <span class="rotator__item">Custom Web Development</span>
+                  <span class="rotator__item">Bespoke Admin Portals</span>
+                  <span class="rotator__item">Interactive Motion UI</span>
+                  <span class="rotator__item">AWS Cloud Architecture</span>
+                </span>
+              </span>
             </div>
-            <div class="home-stat">
-              <span class="home-stat__num">+46</span>
-              <span class="home-stat__label">Projects<br>Delivered</span>
-            </div>
-            <div class="home-stat">
-              <span class="home-stat__num">24/7</span>
-              <span class="home-stat__label">Support <br>Available</span>
-            </div>
+            <p class="hero__lead">
+              For over five years I have partnered with universities, luxury travel houses, and ambitious enterprises to design and build bespoke, high-speed websites — from clean custom frontends and scalable PHP &amp; MySQL platforms to auto-scaling cloud infrastructure engineered for real growth.
+            </p>
           </div>
 
-          <div class="bio-cta-row reveal reveal-delay-4">
-            <a href="#work" class="btn btn-accent" data-magnetic>View Projects</a>
-            <a href="#contact" class="btn btn-outline" data-magnetic>Discuss Your Project</a>
-          </div>
-        </section>
-
-        <!-- MARQUEE TICKER -->
-        <div class="marquee" aria-hidden="true" role="presentation">
-          <div class="marquee__track">
-            <span class="marquee__item"><b>Custom</b> Website Development&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>PHP</b> Admin Panels&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>Content</b> Management Solutions&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>Basic</b> SEO Optimization&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>Website</b> Speed Optimization&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>Server</b> Setup & Management&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>Hosting</b> & Deployment Solutions&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>Custom</b> Website Development&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>PHP</b> Admin Panels&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>Content</b> Management Solutions&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>Basic</b> SEO Optimization&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>Website</b> Speed Optimization&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>Server</b> Setup & Management&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
-            <span class="marquee__item"><b>Hosting</b> & Deployment Solutions&nbsp;<span class="marquee__sep">·</span>&nbsp;</span>
+          <div class="hero__actions">
+            <a href="#work" class="btn-primary" data-magnetic>
+              <span>Explore Selected Work</span>
+              <span class="btn-primary__icon" aria-hidden="true">↗</span>
+            </a>
+            <a href="#contact" class="btn-text">
+              <span>Discuss your project</span>
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
 
-        <!-- SERVICES SECTION -->
-        <section id="services" class="home-services" aria-labelledby="services-heading">
-          <p class="sec-label reveal">Capabilities</p>
-          <h2 id="services-heading" class="reveal reveal-delay-1" style="font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: var(--space-sm); letter-spacing: -0.03em;">
-            Services
-          </h2>
-
-          <div class="services-list" role="list" data-stagger>
-
-            <article class="service-row reveal" role="listitem">
-              <span class="service-row__num">01/</span>
-              <div class="service-row__main">
-                <h3 class="service-row__title">Custom Website Development</h3>
-                <p class="service-row__desc">Business websites built for speed, usability, and conversions.</p>
-                <div class="service-row__tags">
-                  <span class="tag">Custom Code</span>
-                  <span class="tag">Bespoke Layout</span>
-                  <span class="tag">HTML5 / JS</span>
-                </div>
-              </div>
-              <span class="service-row__arrow" aria-hidden="true">↗</span>
-            </article>
-
-            <article class="service-row reveal" role="listitem">
-              <span class="service-row__num">02/</span>
-              <div class="service-row__main">
-                <h3 class="service-row__title">PHP Development with Custom Admin Panels</h3>
-                <p class="service-row__desc">Custom web applications with easy-to-manage admin dashboards.</p>
-                <div class="service-row__tags">
-                  <span class="tag">Lightweight Admin</span>
-                  <span class="tag">Bespoke CMS</span>
-                  <span class="tag">Raw PHP</span>
-                </div>
-              </div>
-              <span class="service-row__arrow" aria-hidden="true">↗</span>
-            </article>
-
-            <article class="service-row reveal" role="listitem">
-              <span class="service-row__num">03/</span>
-              <div class="service-row__main">
-                <h3 class="service-row__title">Content Management Solutions</h3>
-                <p class="service-row__desc">Update website content easily without technical knowledge.</p>
-                <div class="service-row__tags">
-                  <span class="tag">WordPress</span>
-                  <span class="tag">Shopify</span>
-                  <span class="tag">ACF Pro</span>
-                </div>
-              </div>
-              <span class="service-row__arrow" aria-hidden="true">↗</span>
-            </article>
-
-            <article class="service-row reveal" role="listitem">
-              <span class="service-row__num">04/</span>
-              <div class="service-row__main">
-                <h3 class="service-row__title">Basic SEO Optimization</h3>
-                <p class="service-row__desc">Essential SEO setup to improve visibility on Google.</p>
-                <div class="service-row__tags">
-                  <span class="tag">Lighthouse SEO</span>
-                  <span class="tag">Schema Markup</span>
-                  <span class="tag">Google Index</span>
-                </div>
-              </div>
-              <span class="service-row__arrow" aria-hidden="true">↗</span>
-            </article>
-
-            <article class="service-row reveal" role="listitem">
-              <span class="service-row__num">05/</span>
-              <div class="service-row__main">
-                <h3 class="service-row__title">Website Speed Optimization</h3>
-                <p class="service-row__desc">Faster loading websites for a better user experience.</p>
-                <div class="service-row__tags">
-                  <span class="tag">Core Web Vitals</span>
-                  <span class="tag">Lighthouse 90+</span>
-                  <span class="tag">Speed Tuning</span>
-                </div>
-              </div>
-              <span class="service-row__arrow" aria-hidden="true">↗</span>
-            </article>
-
-            <article class="service-row reveal" role="listitem">
-              <span class="service-row__num">06/</span>
-              <div class="service-row__main">
-                <h3 class="service-row__title">Video Editing</h3>
-                <p class="service-row__desc">Short promotional and social media videos for your brand.</p>
-                <div class="service-row__tags">
-                  <span class="tag">Post Production</span>
-                  <span class="tag">Motion Graphics</span>
-                  <span class="tag">Web Assets</span>
-                </div>
-              </div>
-              <span class="service-row__arrow" aria-hidden="true">↗</span>
-            </article>
-
-            <article class="service-row reveal" role="listitem">
-              <span class="service-row__num">07/</span>
-              <div class="service-row__main">
-                <h3 class="service-row__title">Graphic Design</h3>
-                <p class="service-row__desc">Professional graphics for websites, social media, and marketing.</p>
-                <div class="service-row__tags">
-                  <span class="tag">UI/UX Assets</span>
-                  <span class="tag">Vector Icons</span>
-                  <span class="tag">Brand Identity</span>
-                </div>
-              </div>
-              <span class="service-row__arrow" aria-hidden="true">↗</span>
-            </article>
-
-            <article class="service-row reveal" role="listitem">
-              <span class="service-row__num">08/</span>
-              <div class="service-row__main">
-                <h3 class="service-row__title">Server Setup & Management</h3>
-                <p class="service-row__desc">Hosting, deployment, email setup, and server maintenance.</p>
-                <div class="service-row__tags">
-                  <span class="tag">Linux Ubuntu</span>
-                  <span class="tag">Nginx Config</span>
-                  <span class="tag">SSL / Firewalls</span>
-                </div>
-              </div>
-              <span class="service-row__arrow" aria-hidden="true">↗</span>
-            </article>
-
-            <article class="service-row reveal" role="listitem">
-              <span class="service-row__num">09/</span>
-              <div class="service-row__main">
-                <h3 class="service-row__title">Website Maintenance & Support</h3>
-                <p class="service-row__desc">Regular updates, backups, monitoring, and technical support.</p>
-                <div class="service-row__tags">
-                  <span class="tag">Automated Backups</span>
-                  <span class="tag">Uptime Monitoring</span>
-                  <span class="tag">Fixes</span>
-                </div>
-              </div>
-              <span class="service-row__arrow" aria-hidden="true">↗</span>
-            </article>
-
-            <article class="service-row reveal" role="listitem">
-              <span class="service-row__num">10/</span>
-              <div class="service-row__main">
-                <h3 class="service-row__title">Hosting & Deployment Solutions</h3>
-                <p class="service-row__desc">Secure website deployment and hosting configuration.</p>
-                <div class="service-row__tags">
-                  <span class="tag">AWS EC2</span>
-                  <span class="tag">CloudFront CDN</span>
-                  <span class="tag">Route 53</span>
-                </div>
-              </div>
-              <span class="service-row__arrow" aria-hidden="true">↗</span>
-            </article>
-
+        <div class="hero__ledger" aria-label="Key milestones">
+          <div class="metric">
+            <span class="metric__val" data-count="5" data-pad="2" data-suffix="+" data-final="05+">05+</span>
+            <span class="metric__label">Years<br>Experience</span>
           </div>
-        </section>
+          <div class="metric">
+            <span class="metric__val" data-count="46" data-suffix="+" data-final="46+">46+</span>
+            <span class="metric__label">Custom Builds<br>Delivered</span>
+          </div>
+          <div class="metric">
+            <span class="metric__val" data-count="99.9" data-decimals="1" data-suffix="%" data-final="99.9%">99.9%</span>
+            <span class="metric__label">Uptime Cloud<br>Architecture</span>
+          </div>
+          <div class="metric">
+            <span class="metric__val" data-count="1.2" data-decimals="1" data-prefix="<" data-suffix="s" data-final="<1.2s">&lt;1.2s</span>
+            <span class="metric__label">Target Page<br>Load Time</span>
+          </div>
+        </div>
+      </section>
 
-        <!-- FEATURED PROJECTS SECTION -->
-        <section id="work" class="home-projects" aria-labelledby="projects-heading">
-          <div class="section-header-row" data-stagger>
+      <!-- ── 02 KINETIC MARQUEE RIBBON ──────────────────────────────────── -->
+      <div class="marquee-band" id="marquee-band">
+        <div class="marquee__viewport" aria-hidden="true">
+          <div class="marquee__track">
+            <span class="marquee__item"><b>Custom</b> Website Development <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>Bespoke</b> UI &amp; Motion <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>Full-Stack</b> PHP &amp; MySQL <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>AWS</b> Cloud Infrastructure <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>Core Web Vitals</b> 95+ <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>Technical</b> SEO Systems <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>Zero-Downtime</b> Migrations <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>Custom</b> Website Development <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>Bespoke</b> UI &amp; Motion <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>Full-Stack</b> PHP &amp; MySQL <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>AWS</b> Cloud Infrastructure <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>Core Web Vitals</b> 95+ <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>Technical</b> SEO Systems <span class="marquee__gem">◆</span></span>
+            <span class="marquee__item"><b>Zero-Downtime</b> Migrations <span class="marquee__gem">◆</span></span>
+          </div>
+        </div>
+        <button type="button" class="marquee__toggle" id="marquee-toggle" aria-label="Pause scrolling skills ribbon">Pause</button>
+      </div>
+
+      <!-- ── 03 CAPABILITIES INTERACTIVE LEDGER ─────────────────────────── -->
+      <section id="capabilities" class="band capabilities" aria-labelledby="cap-heading">
+        <div class="band-head reveal">
+          <div>
+            <span class="eyebrow">02 / Capabilities</span>
+            <h2 id="cap-heading" class="band-title">Built with <em>precision</em><br>from pixel to server.</h2>
+          </div>
+          <p class="band-note">Click any discipline to inspect deliverables, architecture approach, and production stack.</p>
+        </div>
+
+        <div class="cap-list reveal">
+
+          <article class="cap-item is-open">
+            <button type="button" class="cap-trigger" aria-expanded="true" data-cursor="TOGGLE">
+              <span class="cap-num">01</span>
+              <span class="cap-name">Custom Website Development</span>
+              <span class="cap-summary">Bespoke, conversion-led websites built cleanly from the ground up.</span>
+              <span class="cap-icon" aria-hidden="true"></span>
+            </button>
+            <div class="cap-panel">
+              <div class="cap-panel__inner">
+                <div class="cap-panel__content">
+                  <div>
+                    <p class="cap-detail">Every layout is tailored to your brand identity and business goals — zero recycled templates, zero bloated scripts. Engineered for crisp responsiveness across desktop, tablet, and mobile devices.</p>
+                    <div class="cap-tags">
+                      <span class="chip">Semantic HTML5</span>
+                      <span class="chip">Modern CSS</span>
+                      <span class="chip">Vanilla JS</span>
+                      <span class="chip">Mobile-First</span>
+                    </div>
+                  </div>
+                  <ul class="cap-deliverables">
+                    <li>Brand-specific UI &amp; typography system</li>
+                    <li>High-converting landing pages &amp; lead funnels</li>
+                    <li>Accessibility &amp; cross-browser QA</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap-item">
+            <button type="button" class="cap-trigger" aria-expanded="false" data-cursor="TOGGLE">
+              <span class="cap-num">02</span>
+              <span class="cap-name">Interactive UI &amp; Motion Craft</span>
+              <span class="cap-summary">Smooth choreography and micro-interactions that elevate perception.</span>
+              <span class="cap-icon" aria-hidden="true"></span>
+            </button>
+            <div class="cap-panel">
+              <div class="cap-panel__inner">
+                <div class="cap-panel__content">
+                  <div>
+                    <p class="cap-detail">Tactile scroll narratives, compositor-only 60fps transitions, magnetic controls, and responsive state changes that feel intentional and effortless — always respecting reduced-motion preferences.</p>
+                    <div class="cap-tags">
+                      <span class="chip">60fps Motion</span>
+                      <span class="chip">Scroll Choreography</span>
+                      <span class="chip">Micro-UX</span>
+                    </div>
+                  </div>
+                  <ul class="cap-deliverables">
+                    <li>Custom entrance &amp; scroll-linked animations</li>
+                    <li>Interactive galleries, filters &amp; dialogs</li>
+                    <li>Smooth mobile gesture polish</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap-item">
+            <button type="button" class="cap-trigger" aria-expanded="false" data-cursor="TOGGLE">
+              <span class="cap-num">03</span>
+              <span class="cap-name">Bespoke CMS &amp; Admin Portals</span>
+              <span class="cap-summary">Clean content dashboards built so teams manage sites effortlessly.</span>
+              <span class="cap-icon" aria-hidden="true"></span>
+            </button>
+            <div class="cap-panel">
+              <div class="cap-panel__inner">
+                <div class="cap-panel__content">
+                  <div>
+                    <p class="cap-detail">Custom editorial workflows, modular page blocks, inquiry tracking, and e-commerce management designed around how your team actually works — without needing a developer for daily edits.</p>
+                    <div class="cap-tags">
+                      <span class="chip">Modular CMS</span>
+                      <span class="chip">Admin Dashboards</span>
+                      <span class="chip">Lead Routing</span>
+                    </div>
+                  </div>
+                  <ul class="cap-deliverables">
+                    <li>Role-based content &amp; media panels</li>
+                    <li>Structured course, tour &amp; catalog managers</li>
+                    <li>CRM, WhatsApp &amp; email lead automation</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap-item">
+            <button type="button" class="cap-trigger" aria-expanded="false" data-cursor="TOGGLE">
+              <span class="cap-num">04</span>
+              <span class="cap-name">Full-Stack PHP &amp; MySQL Apps</span>
+              <span class="cap-summary">Fast, maintainable web apps, booking engines, and custom APIs.</span>
+              <span class="cap-icon" aria-hidden="true"></span>
+            </button>
+            <div class="cap-panel">
+              <div class="cap-panel__inner">
+                <div class="cap-panel__content">
+                  <div>
+                    <p class="cap-detail">Lightweight custom backends built with modern PHP 8 and normalized MySQL schemas — ideal for travel booking portals, institutional directories, customer forms, and custom business logic.</p>
+                    <div class="cap-tags">
+                      <span class="chip">PHP 8</span>
+                      <span class="chip">MySQL</span>
+                      <span class="chip">REST APIs</span>
+                      <span class="chip">Security</span>
+                    </div>
+                  </div>
+                  <ul class="cap-deliverables">
+                    <li>Custom booking &amp; quote-estimation flows</li>
+                    <li>Prepared statements &amp; input hardening</li>
+                    <li>Third-party payment &amp; webhook integrations</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap-item">
+            <button type="button" class="cap-trigger" aria-expanded="false" data-cursor="TOGGLE">
+              <span class="cap-num">05</span>
+              <span class="cap-name">AWS Cloud &amp; Server Architecture</span>
+              <span class="cap-summary">Resilient infrastructure engineered for peak traffic &amp; zero downtime.</span>
+              <span class="cap-icon" aria-hidden="true"></span>
+            </button>
+            <div class="cap-panel">
+              <div class="cap-panel__inner">
+                <div class="cap-panel__content">
+                  <div>
+                    <p class="cap-detail">From single hardened Linux instances to load-balanced auto-scaling university architectures on AWS — configured for speed, security, automated recovery, and predictable hosting costs.</p>
+                    <div class="cap-tags">
+                      <span class="chip">AWS EC2 / ALB</span>
+                      <span class="chip">Auto-Scaling</span>
+                      <span class="chip">CloudFront CDN</span>
+                      <span class="chip">Linux / Nginx</span>
+                    </div>
+                  </div>
+                  <ul class="cap-deliverables">
+                    <li>Nginx, SSL, DNS &amp; firewall hardening</li>
+                    <li>Zero-downtime server migrations</li>
+                    <li>Peak admission &amp; campaign load readiness</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap-item">
+            <button type="button" class="cap-trigger" aria-expanded="false" data-cursor="TOGGLE">
+              <span class="cap-num">06</span>
+              <span class="cap-name">Performance, SEO &amp; Care</span>
+              <span class="cap-summary">Core Web Vitals tuning, schema markup &amp; dependable ongoing support.</span>
+              <span class="cap-icon" aria-hidden="true"></span>
+            </button>
+            <div class="cap-panel">
+              <div class="cap-panel__inner">
+                <div class="cap-panel__content">
+                  <div>
+                    <p class="cap-detail">I audit assets, caching headers, database queries, and crawl structure to push real-world speed and search visibility higher — backed by automated backups and responsive maintenance.</p>
+                    <div class="cap-tags">
+                      <span class="chip">Core Web Vitals</span>
+                      <span class="chip">Schema SEO</span>
+                      <span class="chip">Backups</span>
+                      <span class="chip">24/7 Care</span>
+                    </div>
+                  </div>
+                  <ul class="cap-deliverables">
+                    <li>Image compression, caching &amp; bundle tuning</li>
+                    <li>Structured data &amp; Google Search readiness</li>
+                    <li>Uptime monitoring &amp; rapid issue fixes</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ── 04 SELECTED WORK GALLERY ───────────────────────────────────── -->
+      <section id="work" class="band work" aria-labelledby="work-heading">
+        <div class="band-head reveal">
+          <div>
+            <span class="eyebrow">03 / Selected Work</span>
+            <h2 id="work-heading" class="band-title">Shipped for <em>real brands</em><br>across three sectors.</h2>
+          </div>
+
+          <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects by industry">
+            <div class="filter-pill-bg" id="filter-pill-bg" aria-hidden="true"></div>
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All <span>11</span></button>
+            <button type="button" class="filter-btn" data-filter="travel" aria-pressed="false">Travel <span>04</span></button>
+            <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Education <span>05</span></button>
+            <button type="button" class="filter-btn" data-filter="corporate" aria-pressed="false">Corporate <span>02</span></button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="work-grid">
+
+          <!-- 01 Flagship: Arya College Jaipur -->
+          <article class="project-card project-card--featured reveal"
+            data-category="education"
+            data-title="Arya College Jaipur"
+            data-badge="Higher Education"
+            data-url="https://aryacollege.org"
+            data-img="images/projects/aryacollege.jpg"
+            data-desc="Multi-department higher education portal featuring streamlined program discovery, NAAC A+ ranking highlights, and high-throughput admission inquiry workflows."
+            data-stack="Custom Web Portal · Lead Engine · Speed Tuning">
+            <a href="https://aryacollege.org" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+              <span class="project-card__flag">Flagship Build</span>
+              <img src="images/projects/aryacollege.jpg" alt="Arya College Jaipur education website screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div>
+                <div class="project-card__meta">
+                  <span>01 / 11</span>
+                  <span class="project-card__cat">Higher Education</span>
+                </div>
+                <h3 class="project-card__title">Arya College Jaipur</h3>
+                <p class="project-card__desc">High-traffic campus portal with integrated admission inquiry, NAAC A+ highlights &amp; student lead flows.</p>
+                <p class="project-card__stack">Custom Web Portal · Lead Engine · Speed Tuning</p>
+              </div>
+              <div class="project-card__foot">
+                <a href="https://aryacollege.org" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <button type="button" class="project-card__preview" data-preview>Quick view</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Dezom Kamal -->
+          <article class="project-card reveal"
+            data-category="travel"
+            data-title="Dezom Kamal"
+            data-badge="Boutique Stay"
+            data-url="https://dezomkamal.com"
+            data-img="images/projects/dezomkamal.jpg"
+            data-desc="Atmospheric boutique stay website in Spiti Valley hosted on AWS with fast room discovery, rich visual storytelling, and direct WhatsApp booking inquiries."
+            data-stack="Custom Web Dev · AWS Hosting · Booking UI">
+            <a href="https://dezomkamal.com" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+              <img src="images/projects/dezomkamal.jpg" alt="Dezom Kamal Spiti Valley boutique stay website screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div>
+                <div class="project-card__meta">
+                  <span>02 / 11</span>
+                  <span class="project-card__cat">Boutique Stay</span>
+                </div>
+                <h3 class="project-card__title">Dezom Kamal</h3>
+                <p class="project-card__desc">Spiti Valley boutique stay showcase hosted on AWS with direct inquiry &amp; room discovery flows.</p>
+                <p class="project-card__stack">Custom Web Dev · AWS · E-Commerce</p>
+              </div>
+              <div class="project-card__foot">
+                <a href="https://dezomkamal.com" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <button type="button" class="project-card__preview" data-preview>Quick view</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 MountMonks -->
+          <article class="project-card reveal"
+            data-category="travel"
+            data-title="MountMonks"
+            data-badge="Youth Travel"
+            data-url="https://mountmonks.in"
+            data-img="images/projects/mountmonks.jpg"
+            data-desc="High-energy backpacking and international expedition platform engineered for fast mobile browsing, organic search growth, and instant quote conversions."
+            data-stack="Custom Theme · Performance SEO · Quote Funnel">
+            <a href="https://mountmonks.in" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+              <img src="images/projects/mountmonks.jpg" alt="MountMonks adventure travel platform screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div>
+                <div class="project-card__meta">
+                  <span>03 / 11</span>
+                  <span class="project-card__cat">Youth Travel</span>
+                </div>
+                <h3 class="project-card__title">MountMonks</h3>
+                <p class="project-card__desc">Backpacking &amp; expedition platform tuned for organic search and instant quote capture.</p>
+                <p class="project-card__stack">Custom Theme · Technical SEO · Lead UX</p>
+              </div>
+              <div class="project-card__foot">
+                <a href="https://mountmonks.in" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <button type="button" class="project-card__preview" data-preview>Quick view</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 Rides & Treks -->
+          <article class="project-card reveal"
+            data-category="travel"
+            data-title="Rides &amp; Treks"
+            data-badge="Adventure Travel"
+            data-url="https://ridesntreks.in"
+            data-img="images/projects/ridesntreks.jpg"
+            data-desc="Full-stack adventure travel platform powered by custom PHP and MySQL with a bespoke admin dashboard for managing departures, galleries, and enquiries."
+            data-stack="Custom PHP · MySQL · Admin Dashboard">
+            <a href="https://ridesntreks.in" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+              <img src="images/projects/ridesntreks.jpg" alt="Rides and Treks custom PHP travel booking website screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div>
+                <div class="project-card__meta">
+                  <span>04 / 11</span>
+                  <span class="project-card__cat">Adventure Travel</span>
+                </div>
+                <h3 class="project-card__title">Rides &amp; Treks</h3>
+                <p class="project-card__desc">Custom PHP &amp; MySQL booking engine backed by a tailored tour-management admin portal.</p>
+                <p class="project-card__stack">Custom PHP · MySQL · Responsive UI</p>
+              </div>
+              <div class="project-card__foot">
+                <a href="https://ridesntreks.in" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <button type="button" class="project-card__preview" data-preview>Quick view</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 Kumar Architects -->
+          <article class="project-card reveal"
+            data-category="corporate"
+            data-title="Kumar Architects"
+            data-badge="Architecture"
+            data-url="https://kumararchitects.in"
+            data-img="images/projects/kumararchitects.jpg"
+            data-desc="Refined luxury architecture and interiors portfolio crafted with dark editorial composition, modular CSS Grid layouts, and gallery-focused project storytelling."
+            data-stack="Custom Web Design · CSS Grid · Editorial UI">
+            <a href="https://kumararchitects.in" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+              <img src="images/projects/kumararchitects.jpg" alt="Kumar Architects luxury interiors website screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div>
+                <div class="project-card__meta">
+                  <span>05 / 11</span>
+                  <span class="project-card__cat">Architecture</span>
+                </div>
+                <h3 class="project-card__title">Kumar Architects</h3>
+                <p class="project-card__desc">Dark editorial architecture monograph showcasing residential &amp; commercial interiors.</p>
+                <p class="project-card__stack">CSS Grid · Custom Architecture UI</p>
+              </div>
+              <div class="project-card__foot">
+                <a href="https://kumararchitects.in" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <button type="button" class="project-card__preview" data-preview>Quick view</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 Rungta College -->
+          <article class="project-card reveal"
+            data-category="education"
+            data-title="Rungta College"
+            data-badge="Higher Education"
+            data-url="https://rungta.ac.in"
+            data-img="images/projects/rungtacollege.jpg"
+            data-desc="High-scale university digital platform engineered with custom CMS structures and AWS cloud infrastructure built to absorb peak national admissions traffic."
+            data-stack="Custom Web Platform · AWS Cloud · Lead Forms">
+            <a href="https://rungta.ac.in" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+              <img src="images/projects/rungtacollege.jpg" alt="Rungta College higher education portal screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div>
+                <div class="project-card__meta">
+                  <span>06 / 11</span>
+                  <span class="project-card__cat">Higher Education</span>
+                </div>
+                <h3 class="project-card__title">Rungta College</h3>
+                <p class="project-card__desc">Scalable university portal engineered on AWS to handle peak admission season surges.</p>
+                <p class="project-card__stack">Custom Platform · AWS Infrastructure</p>
+              </div>
+              <div class="project-card__foot">
+                <a href="https://rungta.ac.in" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <button type="button" class="project-card__preview" data-preview>Quick view</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 07 Happily Asia -->
+          <article class="project-card reveal"
+            data-category="travel"
+            data-title="Happily Asia"
+            data-badge="Bespoke Travel"
+            data-url="https://happilyasia.com"
+            data-img="images/projects/happilyasia.jpg"
+            data-desc="Luxury international travel and express visa platform built with custom PHP architecture and a streamlined consultation funnel designed to convert high-intent travellers."
+            data-stack="Custom PHP · Bootstrap 5 · BEM Architecture · Lead Funnel">
+            <a href="https://happilyasia.com" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+              <img src="images/projects/happilyasia.jpg" alt="Happily Asia custom luxury travel website screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div>
+                <div class="project-card__meta">
+                  <span>07 / 11</span>
+                  <span class="project-card__cat">Bespoke Travel</span>
+                </div>
+                <h3 class="project-card__title">Happily Asia</h3>
+                <p class="project-card__desc">Luxury itinerary &amp; express visa platform with a high-conversion private consultation funnel crafted for rapid lead capture.</p>
+                <p class="project-card__stack">Custom PHP · Bootstrap 5 · BEM Architecture</p>
+              </div>
+              <div class="project-card__foot">
+                <a href="https://happilyasia.com" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <button type="button" class="project-card__preview" data-preview>Quick view</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 08 JS Institute of Design -->
+          <article class="project-card reveal"
+            data-category="education"
+            data-title="JS Institute of Design"
+            data-badge="Design Education"
+            data-url="https://js-instituteofdesign.com"
+            data-img="images/projects/jsinstitute.jpg"
+            data-desc="Creative design college portal built on a modular custom CMS so admissions and faculty teams can launch landing sections, stories, and program updates rapidly."
+            data-stack="Modular Custom CMS · Custom UI · OTP Lead Form">
+            <a href="https://js-instituteofdesign.com" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+              <img src="images/projects/jsinstitute.jpg" alt="JS Institute of Design website screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div>
+                <div class="project-card__meta">
+                  <span>08 / 11</span>
+                  <span class="project-card__cat">Design Education</span>
+                </div>
+                <h3 class="project-card__title">JS Institute of Design</h3>
+                <p class="project-card__desc">Modular custom CMS empowering admissions &amp; faculty teams to publish fast.</p>
+                <p class="project-card__stack">Modular CMS · Custom UI · Lead Form</p>
+              </div>
+              <div class="project-card__foot">
+                <a href="https://js-instituteofdesign.com" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <button type="button" class="project-card__preview" data-preview>Quick view</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 09 Universal AI University -->
+          <article class="project-card reveal"
+            data-category="education"
+            data-title="Universal AI University"
+            data-badge="University"
+            data-url="https://universalai.in"
+            data-img="images/projects/universalai.jpg"
+            data-desc="Flagship university platform powered by AWS Auto-Scaling, load balancing, and a structured database-backed CMS serving prospective students nationwide."
+            data-stack="AWS Auto-Scaling · Load Balancing · Database CMS">
+            <a href="https://universalai.in" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+              <img src="images/projects/universalai.jpg" alt="Universal AI University website screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div>
+                <div class="project-card__meta">
+                  <span>09 / 11</span>
+                  <span class="project-card__cat">University</span>
+                </div>
+                <h3 class="project-card__title">Universal AI University</h3>
+                <p class="project-card__desc">Enterprise university platform backed by AWS Auto-Scaling &amp; load balancing.</p>
+                <p class="project-card__stack">AWS Auto-Scaling · Database CMS</p>
+              </div>
+              <div class="project-card__foot">
+                <a href="https://universalai.in" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <button type="button" class="project-card__preview" data-preview>Quick view</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10 Universal AI — BTech -->
+          <article class="project-card reveal"
+            data-category="education"
+            data-title="Universal AI — BTech"
+            data-badge="Admissions"
+            data-url="https://btech.universalai.in"
+            data-img="images/projects/universalai-btech.jpg"
+            data-desc="Dedicated campaign landing page engineered specifically for BTech CS &amp; AI admissions, emphasizing clarity, accreditation trust badges, and rapid mobile loading."
+            data-stack="Conversion Landing Page · Fast Mobile UX · Campaign Ready">
+            <a href="https://btech.universalai.in" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+              <img src="images/projects/universalai-btech.jpg" alt="Universal AI BTech admissions landing page screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div>
+                <div class="project-card__meta">
+                  <span>10 / 11</span>
+                  <span class="project-card__cat">Admissions</span>
+                </div>
+                <h3 class="project-card__title">Universal AI — BTech</h3>
+                <p class="project-card__desc">Focused BTech admissions funnel engineered for high-intent paid campaigns.</p>
+                <p class="project-card__stack">Conversion Landing Page · Performance UX</p>
+              </div>
+              <div class="project-card__foot">
+                <a href="https://btech.universalai.in" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <button type="button" class="project-card__preview" data-preview>Quick view</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11 AJM Disposal -->
+          <article class="project-card reveal"
+            data-category="corporate"
+            data-title="AJM Disposal"
+            data-badge="Enterprise Services"
+            data-url="https://ajmdisposal.com"
+            data-img="images/projects/ajmdisposal.jpg"
+            data-desc="North American enterprise waste management platform featuring structured service catalogs, transparent quote requests, customer portal entry, and local SEO clarity."
+            data-stack="Custom B2B Web System · Quote Engine · Customer Portal">
+            <a href="https://ajmdisposal.com" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+              <img src="images/projects/ajmdisposal.jpg" alt="AJM Disposal enterprise services website screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
+            </a>
+            <div class="project-card__body">
+              <div>
+                <div class="project-card__meta">
+                  <span>11 / 11</span>
+                  <span class="project-card__cat">Enterprise Services</span>
+                </div>
+                <h3 class="project-card__title">AJM Disposal</h3>
+                <p class="project-card__desc">Canadian B2B service website with structured offerings, quote flows &amp; customer portal.</p>
+                <p class="project-card__stack">Custom B2B Web System · Local SEO</p>
+              </div>
+              <div class="project-card__foot">
+                <a href="https://ajmdisposal.com" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <button type="button" class="project-card__preview" data-preview>Quick view</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ── 05 PROCESS TIMELINE ────────────────────────────────────────── -->
+      <section id="process" class="band process" aria-labelledby="process-heading">
+        <div class="band-head reveal">
+          <div>
+            <span class="eyebrow">04 / Process</span>
+            <h2 id="process-heading" class="band-title">From first message<br>to <em>production launch.</em></h2>
+          </div>
+          <p class="band-note">A transparent four-stage workflow that keeps timelines crisp, quality uncompromising, and zero surprises at launch.</p>
+        </div>
+
+        <div class="timeline" id="process-timeline">
+          <div class="timeline__progress" id="timeline-progress" aria-hidden="true"></div>
+
+          <article class="step reveal">
+            <span class="step__dot" aria-hidden="true"></span>
             <div>
-              <p class="sec-label reveal">Case Studies</p>
-              <h2 id="projects-heading" class="reveal reveal-delay-1" style="font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -0.03em;">
-                Featured Projects
-              </h2>
-              <p class="reveal reveal-delay-2" style="font-size: 0.9rem; color: var(--ink-3); margin-top: 0.5rem; max-width: 480px;">
-                A few projects I've worked on for businesses, educational institutions, and growing brands.
-              </p>
+              <span class="step__num">Step 01 · Day 1–2</span>
+              <h3 class="step__title">Discovery &amp; Architecture</h3>
             </div>
+            <p class="step__desc">We align on your audience, revenue goal, feature scope, and technical architecture — delivering a clear roadmap and fixed timeline within 24 hours.</p>
+          </article>
 
-            <!-- Filter buttons -->
-            <div class="reveal reveal-delay-3" role="group" aria-label="Filter projects by category">
-              <div id="project-filters" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-                <button class="proj-filter proj-filter--active" data-filter="all" id="filter-all">All Work</button>
-                <button class="proj-filter" data-filter="travel" id="filter-travel">Travel</button>
-                <button class="proj-filter" data-filter="education" id="filter-education">Education</button>
-                <button class="proj-filter" data-filter="corporate" id="filter-corporate">Corporate</button>
-              </div>
+          <article class="step reveal">
+            <span class="step__dot" aria-hidden="true"></span>
+            <div>
+              <span class="step__num">Step 02 · Design Direction</span>
+              <h3 class="step__title">Visual Craft &amp; Interaction</h3>
             </div>
-          </div>
+            <p class="step__desc">Bespoke typography, cohesive color language, responsive hierarchy, and motion choreography crafted specifically for your brand — never a generic template.</p>
+          </article>
 
-          <div class="work-grid" id="projects-grid" data-stagger>
+          <article class="step reveal">
+            <span class="step__dot" aria-hidden="true"></span>
+            <div>
+              <span class="step__num">Step 03 · Build &amp; QA</span>
+              <h3 class="step__title">Custom Engineering</h3>
+            </div>
+            <p class="step__desc">Clean semantic frontend, bespoke backend or CMS workflows, Core Web Vitals optimization, SEO schema, and thorough cross-device testing.</p>
+          </article>
 
-            <!-- 1: Dezom Kamal (Travel) -->
-            <a href="https://dezomkamal.com" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-category="travel" style="text-decoration: none; color: inherit;">
-              <div class="work-card__chrome" aria-hidden="true">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-url">dezomkamal.com</span>
-              </div>
-              <div class="work-card__img-wrap">
-                <img src="https://api.microlink.io/?url=https%3A%2F%2Fdezomkamal.com&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800&waitFor=1000"
-                  alt="Dezom Kamal — Tour & Travel WordPress website" class="work-card__img" loading="lazy" width="1280" height="800">
-              </div>
-              <div class="work-card__info">
-                <div>
-                  <h3 class="work-card__title">Dezom Kamal</h3>
-                  <p class="work-card__sub">WordPress · AWS · WooCommerce</p>
-                </div>
-                <span class="work-card__badge">Tour &amp; Travel</span>
-              </div>
-            </a>
+          <article class="step reveal">
+            <span class="step__dot" aria-hidden="true"></span>
+            <div>
+              <span class="step__num">Step 04 · Go Live</span>
+              <h3 class="step__title">Cloud Launch &amp; Care</h3>
+            </div>
+            <p class="step__desc">Zero-downtime deployment on hardened AWS or Linux servers, SSL, CDN tuning, automated backups, and dependable post-launch support.</p>
+          </article>
+        </div>
+      </section>
 
-            <!-- 2: MountMonks (Travel) -->
-            <a href="https://mountmonks.in" target="_blank" rel="noopener noreferrer" class="work-card reveal reveal-delay-1" data-category="travel" style="text-decoration: none; color: inherit;">
-              <div class="work-card__chrome" aria-hidden="true">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-url">mountmonks.in</span>
-              </div>
-              <div class="work-card__img-wrap">
-                <img src="https://api.microlink.io/?url=https%3A%2F%2Fmountmonks.in&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800&waitFor=1000"
-                  alt="MountMonks — Adventure Travel WordPress website" class="work-card__img" loading="lazy" width="1280" height="800">
-              </div>
-              <div class="work-card__info">
-                <div>
-                  <h3 class="work-card__title">MountMonks</h3>
-                  <p class="work-card__sub">WordPress Custom Theme · SEO</p>
-                </div>
-                <span class="work-card__badge">Adventure Travel</span>
-              </div>
-            </a>
-
-            <!-- 3: Rides & Treks (Travel) -->
-            <a href="https://ridesntreks.in" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-category="travel" style="text-decoration: none; color: inherit;">
-              <div class="work-card__chrome" aria-hidden="true">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-url">ridesntreks.in</span>
-              </div>
-              <div class="work-card__img-wrap">
-                <img src="https://api.microlink.io/?url=https%3A%2F%2Fridesntreks.in&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800&waitFor=1000"
-                  alt="Rides & Treks — Adventure Travel & Tour booking custom website" class="work-card__img" loading="lazy" width="1280" height="800">
-              </div>
-              <div class="work-card__info">
-                <div>
-                  <h3 class="work-card__title">Rides &amp; Treks</h3>
-                  <p class="work-card__sub">Custom PHP · MySQL Database · Responsive UI</p>
-                </div>
-                <span class="work-card__badge">Adventure Travel</span>
-              </div>
-            </a>
-
-            <!-- 4: Happily Asia (Travel) -->
-            <a href="https://happilyasia.com" target="_blank" rel="noopener noreferrer" class="work-card reveal reveal-delay-1" data-category="travel" style="text-decoration: none; color: inherit;">
-              <div class="work-card__chrome" aria-hidden="true">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-url">happilyasia.com</span>
-              </div>
-              <div class="work-card__img-wrap">
-                <img src="https://api.microlink.io/?url=https%3A%2F%2Fhappilyasia.com&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800&waitFor=1000"
-                  alt="Happily Innovative Travels — Bespoke Luxury Journeys & Express Visas" class="work-card__img" loading="lazy" width="1280" height="800">
-              </div>
-              <div class="work-card__info">
-                <div>
-                  <h3 class="work-card__title">Happily Asia</h3>
-                  <p class="work-card__sub">Custom PHP · Bootstrap 5 · BEM Architecture</p>
-                </div>
-                <span class="work-card__badge">Bespoke Travel</span>
-              </div>
-            </a>
-
-            <!-- 5: Kumar Architects (Corporate) -->
-            <a href="https://kumararchitects.in" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-category="corporate" style="text-decoration: none; color: inherit;">
-              <div class="work-card__chrome" aria-hidden="true">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-url">kumararchitects.in</span>
-              </div>
-              <div class="work-card__img-wrap">
-                <img src="https://api.microlink.io/?url=https%3A%2F%2Fkumararchitects.in&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800&waitFor=1000"
-                  alt="Kumar Architects — Architecture firm website" class="work-card__img" loading="lazy" width="1280" height="800">
-              </div>
-              <div class="work-card__info">
-                <div>
-                  <h3 class="work-card__title">Kumar Architects</h3>
-                  <p class="work-card__sub">CSS Grid · Custom WordPress Layout</p>
-                </div>
-                <span class="work-card__badge">Architecture</span>
-              </div>
-            </a>
-
-            <!-- 6: JS Institute of Design (Education) -->
-            <a href="https://js-instituteofdesign.com" target="_blank" rel="noopener noreferrer" class="work-card reveal reveal-delay-1" data-category="education" style="text-decoration: none; color: inherit;">
-              <div class="work-card__chrome" aria-hidden="true">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-url">js-instituteofdesign.com</span>
-              </div>
-              <div class="work-card__img-wrap">
-                <img src="https://api.microlink.io/?url=https%3A%2F%2Fjs-instituteofdesign.com&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800&waitFor=1000"
-                  alt="JS Institute of Design — Education website" class="work-card__img" loading="lazy" width="1280" height="800">
-              </div>
-              <div class="work-card__info">
-                <div>
-                  <h3 class="work-card__title">JS Institute of Design</h3>
-                  <p class="work-card__sub">ACF Flexible Sections · WordPress</p>
-                </div>
-                <span class="work-card__badge">Design Education</span>
-              </div>
-            </a>
-
-            <!-- 7: Arya College Jaipur (Education) -->
-            <a href="https://aryacollege.org" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-category="education" style="text-decoration: none; color: inherit;">
-              <div class="work-card__chrome" aria-hidden="true">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-url">aryacollege.org</span>
-              </div>
-              <div class="work-card__img-wrap">
-                <img src="https://api.microlink.io/?url=https%3A%2F%2Faryacollege.org&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800&waitFor=1000"
-                  alt="Arya College Jaipur — Higher Education Website" class="work-card__img" loading="lazy" width="1280" height="800">
-              </div>
-              <div class="work-card__info">
-                <div>
-                  <h3 class="work-card__title">Arya College Jaipur</h3>
-                  <p class="work-card__sub">WordPress CMS · Elementor Pro · Lead Generation</p>
-                </div>
-                <span class="work-card__badge">Higher Education</span>
-              </div>
-            </a>
-
-            <!-- 8: Rungta College (Education) -->
-            <a href="https://rungta.ac.in" target="_blank" rel="noopener noreferrer" class="work-card reveal reveal-delay-1" data-category="education" style="text-decoration: none; color: inherit;">
-              <div class="work-card__chrome" aria-hidden="true">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-url">rungta.ac.in</span>
-              </div>
-              <div class="work-card__img-wrap">
-                <img src="https://api.microlink.io/?url=https%3A%2F%2Frungta.ac.in&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800&waitFor=1000"
-                  alt="Rungta College — Higher Education website" class="work-card__img" loading="lazy" width="1280" height="800">
-              </div>
-              <div class="work-card__info">
-                <div>
-                  <h3 class="work-card__title">Rungta College</h3>
-                  <p class="work-card__sub">WordPress CMS · AWS Infrastructure</p>
-                </div>
-                <span class="work-card__badge">Higher Education</span>
-              </div>
-            </a>
-
-            <!-- 9: Universal AI University (Education) -->
-            <a href="https://universalai.in" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-category="education" style="text-decoration: none; color: inherit;">
-              <div class="work-card__chrome" aria-hidden="true">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-url">universalai.in</span>
-              </div>
-              <div class="work-card__img-wrap">
-                <img src="https://api.microlink.io/?url=https%3A%2F%2Fwww.universalai.in&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800&waitFor=1000"
-                  alt="Universal AI University website" class="work-card__img" loading="lazy" width="1280" height="800">
-              </div>
-              <div class="work-card__info">
-                <div>
-                  <h3 class="work-card__title">Universal AI University</h3>
-                  <p class="work-card__sub">AWS Auto-Scaling · Database CMS</p>
-                </div>
-                <span class="work-card__badge">University</span>
-              </div>
-            </a>
-
-            <!-- 10: Universal AI — BTech (Education) -->
-            <a href="https://btech.universalai.in" target="_blank" rel="noopener noreferrer" class="work-card reveal reveal-delay-1" data-category="education" style="text-decoration: none; color: inherit;">
-              <div class="work-card__chrome" aria-hidden="true">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-url">btech.universalai.in</span>
-              </div>
-              <div class="work-card__img-wrap">
-                <img src="https://api.microlink.io/?url=https%3A%2F%2Fbtech.universalai.in&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800&waitFor=1000"
-                  alt="Universal AI BTech admissions landing page" class="work-card__img" loading="lazy" width="1280" height="800">
-              </div>
-              <div class="work-card__info">
-                <div>
-                  <h3 class="work-card__title">Universal AI — BTech</h3>
-                  <p class="work-card__sub">Lead Generation Landing Page</p>
-                </div>
-                <span class="work-card__badge">Admissions</span>
-              </div>
-            </a>
-
-            <!-- 11: AJM Disposal (Corporate) -->
-            <a href="https://ajmdisposal.com" target="_blank" rel="noopener noreferrer" class="work-card reveal" data-category="corporate" style="text-decoration: none; color: inherit;">
-              <div class="work-card__chrome" aria-hidden="true">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-url">ajmdisposal.com</span>
-              </div>
-              <div class="work-card__img-wrap">
-                <img src="https://api.microlink.io/?url=https%3A%2F%2Fajmdisposal.com&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800&waitFor=1000"
-                  alt="AJM Disposal — Enterprise services website" class="work-card__img" loading="lazy" width="1280" height="800">
-              </div>
-              <div class="work-card__info">
-                <div>
-                  <h3 class="work-card__title">AJM Disposal</h3>
-                  <p class="work-card__sub">WordPress Service System</p>
-                </div>
-                <span class="work-card__badge">Enterprise Services</span>
-              </div>
-            </a>
-
-          </div>
-        </section>
-
-        <!-- CTA & CONTACT SECTION -->
-        <section id="contact" class="home-cta" aria-labelledby="home-cta-heading" style="padding-top: var(--space-lg); padding-bottom: var(--space-2xl);">
-          <p class="sec-label reveal">Let's Work Together</p>
-          <h2 id="home-cta-heading" class="home-cta__heading reveal reveal-delay-1">
-            LET'S WORK<br>
-            <span class="cta-ghost">TOGETHER</span>
+      <!-- ── 06 CONTACT & CLOSING STATEMENT ─────────────────────────────── -->
+      <section id="contact" class="band contact" aria-labelledby="contact-heading">
+        <div class="reveal">
+          <span class="eyebrow">05 / Contact</span>
+          <h2 id="contact-heading" class="contact__heading">
+            Have an ambitious idea?<br>
+            <em>Let’s make it</em> unforgettable.
           </h2>
-          <p class="reveal reveal-delay-2" style="color: var(--ink-3); margin-top: -0.5rem; margin-bottom: 2rem; max-width: 480px; font-size: clamp(0.9rem, 1.5vw, 1.05rem); line-height: 1.7;">
-            Need a website for your business or want to improve your current one? Let's discuss your project and find the right solution.
+          <p class="contact__sub">
+            Whether you need a flagship custom website, a high-speed booking platform, or resilient AWS infrastructure — send a quick note and get a practical plan within 24 hours.
           </p>
-          <div class="cta-btn-row reveal reveal-delay-3">
-            <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="btn btn-accent" data-magnetic style="display: inline-flex; align-items: center; gap: 0.5rem;">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true" style="margin-right:0.25rem;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.488 2.01 14.039.989 11.996.989c-5.445 0-9.873 4.38-9.877 9.808-.002 1.76.471 3.478 1.37 4.98L2.45 21.03l4.197-1.876zm13.14-5.32c-.31-.156-1.834-.905-2.116-1.008-.28-.102-.486-.156-.69.156-.202.312-.782 1.008-.958 1.213-.177.205-.353.23-.663.074-.31-.156-1.31-.483-2.497-1.543-.923-.824-1.547-1.842-1.728-2.154-.18-.312-.02-.48.136-.635.14-.14.31-.36.467-.54.155-.18.207-.312.31-.52.103-.208.052-.39-.026-.546-.078-.156-.69-1.664-.945-2.277-.25-.598-.5-.517-.69-.527l-.59-.01c-.204 0-.537.077-.818.384-.28.307-1.074 1.05-1.074 2.56 0 1.51 1.1 2.969 1.253 3.176.153.208 2.164 3.303 5.242 4.634.733.317 1.306.507 1.75.648.736.234 1.407.2 1.936.12.59-.09 1.834-.75 2.09-1.474.256-.723.256-1.344.18-1.474-.077-.13-.28-.208-.59-.364z"/></svg>
-              WhatsApp
-            </a>
-            <a href="mailto:mailtomathurajay@gmail.com" class="btn btn-outline" data-magnetic style="display: inline-flex; align-items: center; gap: 0.5rem;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true" style="margin-right:0.25rem;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
-              Email
-            </a>
-            <a href="https://www.linkedin.com/in/ajay-mathur-03a626254/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-magnetic style="display: inline-flex; align-items: center; gap: 0.5rem;">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true" style="margin-right:0.25rem;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn
-            </a>
+        </div>
+
+        <div class="contact-rows reveal">
+          <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="contact-row" data-cursor="CHAT">
+            <span class="contact-row__label">WhatsApp</span>
+            <span class="contact-row__value">+91 93102 82075</span>
+            <span class="contact-row__actions">
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+
+          <div class="contact-row">
+            <span class="contact-row__label">Email</span>
+            <a href="mailto:mailtomathurajay@gmail.com" class="contact-row__value">mailtomathurajay@gmail.com</a>
+            <span class="contact-row__actions">
+              <button type="button" class="copy-btn" id="copy-email-btn" data-copy="mailtomathurajay@gmail.com">Copy</button>
+              <a href="mailto:mailtomathurajay@gmail.com" class="row-arrow" aria-label="Send email">↗</a>
+            </span>
           </div>
-        </section>
 
-      </div><!-- end .home-content -->
-    </div><!-- end .home-wrapper -->
+          <a href="https://www.linkedin.com/in/ajay-mathur-03a626254/" target="_blank" rel="noopener noreferrer" class="contact-row" data-cursor="OPEN">
+            <span class="contact-row__label">LinkedIn</span>
+            <span class="contact-row__value">linkedin.com/in/ajay-mathur</span>
+            <span class="contact-row__actions">
+              <span class="row-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </div>
 
-  </main>
+        <footer class="colophon">
+          <span>© 2026 Ajay Mathur · Independent Web Studio</span>
+          <span>New Delhi, India · <a href="#overview">Back to top ↑</a></span>
+        </footer>
+      </section>
 
-  <!-- WhatsApp Float -->
-  <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Chat on WhatsApp" title="Message on WhatsApp">
-    <span class="wa-float__text">Let's Chat</span>
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.488 2.01 14.039.989 11.996.989c-5.445 0-9.873 4.38-9.877 9.808-.002 1.76.471 3.478 1.37 4.98L2.45 21.03l4.197-1.876zm13.14-5.32c-.31-.156-1.834-.905-2.116-1.008-.28-.102-.486-.156-.69.156-.202.312-.782 1.008-.958 1.213-.177.205-.353.23-.663.074-.31-.156-1.31-.483-2.497-1.543-.923-.824-1.547-1.842-1.728-2.154-.18-.312-.02-.48.136-.635.14-.14.31-.36.467-.54.155-.18.207-.312.31-.52.103-.208.052-.39-.026-.546-.078-.156-.69-1.664-.945-2.277-.25-.598-.5-.517-.69-.527l-.59-.01c-.204 0-.537.077-.818.384-.28.307-1.074 1.05-1.074 2.56 0 1.51 1.1 2.969 1.253 3.176.153.208 2.164 3.303 5.242 4.634.733.317 1.306.507 1.75.648.736.234 1.407.2 1.936.12.59-.09 1.834-.75 2.09-1.474.256-.723.256-1.344.18-1.474-.077-.13-.28-.208-.59-.364z"/>
-    </svg>
-  </a>
+    </main>
+  </div>
 
-  <script src="js/main.js" defer></script>
+  <!-- Mobile sticky WhatsApp dock -->
+  <div class="mobile-wa-bar">
+    <div class="mobile-wa-bar__info">
+      <span class="mobile-wa-bar__name">Ajay Mathur</span>
+      <span class="mobile-wa-bar__status">● Available for projects</span>
+    </div>
+    <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="mobile-wa-bar__btn">Chat on WhatsApp ↗</a>
+  </div>
+
+  <!-- Native case-study preview dialog (Modern Web Guidance) -->
+  <dialog id="case-dialog" class="case-dialog" closedby="any" aria-labelledby="dlg-title">
+    <div class="case-dialog__head">
+      <span class="case-dialog__url" id="dlg-url">example.com</span>
+      <button type="button" class="case-dialog__close" id="dlg-close" aria-label="Close preview">✕</button>
+    </div>
+    <div class="case-dialog__media">
+      <img id="dlg-img" class="case-dialog__img" src="" alt="" width="1000" height="625">
+    </div>
+    <div class="case-dialog__body">
+      <div>
+        <span class="case-dialog__cat" id="dlg-cat"></span>
+        <h1 class="case-dialog__title" id="dlg-title"></h1>
+        <p class="case-dialog__desc" id="dlg-desc"></p>
+        <p class="case-dialog__stack" id="dlg-stack"></p>
+      </div>
+      <a id="dlg-live" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <span>Visit Live Site</span>
+        <span class="btn-primary__icon" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/studio.js?v=1.0.0" defer></script>
 </body>
 </html>
