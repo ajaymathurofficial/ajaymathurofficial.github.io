@@ -3,429 +3,355 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ajay Mathur — Custom Web Engineer &amp; Cloud Architect</title>
-  <meta name="description" content="Ajay Mathur — Independent web engineer in New Delhi crafting custom websites, interactive user experiences, bespoke PHP &amp; MySQL platforms, and resilient AWS cloud deployments.">
+  <title>Ajay Mathur — Custom Web Developer &amp; Technical SEO Specialist</title>
+  <meta name="description" content="Ajay Mathur — Custom Web Developer with 4+ years of experience (Ex-Collegedunia) building high-speed custom websites, Shopify storefronts, Core Web Vitals optimization, Technical SEO, and AWS, Linux &amp; Docker hosting.">
   <meta name="author" content="Ajay Mathur">
-  <meta name="theme-color" content="#07090e">
-  <meta property="og:title" content="Ajay Mathur — Custom Web Engineer &amp; Cloud Architect">
-  <meta property="og:description" content="Bespoke custom websites, interactive motion interfaces, full-stack platforms, and auto-scaling AWS infrastructure.">
+  <meta name="color-scheme" content="light">
+  <script>
+    try {
+      var t = localStorage.getItem('ajay-theme');
+      if (t === 'light' || t === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = t;
+      }
+    } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#e8e4e0">
+  <meta property="og:title" content="Ajay Mathur — Custom Web Developer &amp; Technical SEO Specialist">
+  <meta property="og:description" content="4+ years crafting custom websites, Core Web Vitals optimization (99 Mobile PageSpeed), Shopify stores, Technical SEO, and AWS / Linux / Docker hosting.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ajaymathurofficial.github.io/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ajay Mathur — Custom Web Engineer &amp; Cloud Architect">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="apple-touch-icon" sizes="180x180" href="favicon.ico/apple-icon-180x180.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.ico/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon.ico/favicon-16x16.png">
   <link rel="shortcut icon" href="favicon.ico/favicon.ico" type="image/x-icon">
 
-  <link rel="stylesheet" href="css/studio.css?v=2.0.0">
+  <link rel="stylesheet" href="css/studio.css?v=5.0.0">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- Atmospheric film grain & warm obsidian lighting -->
-  <div class="grain" aria-hidden="true"></div>
+  <!-- Opening Boot Shutter -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__wrap">
+      <div class="preloader__top">
+        <span class="preloader__brand">AJAY MATHUR · PORTFOLIO</span>
+        <span class="preloader__status">LAUNCHING WORKSPACE</span>
+      </div>
+      <div class="preloader__num" id="preloader-num">000</div>
+      <div class="preloader__track">
+        <div class="preloader__bar" id="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Atmosphere & Constellation -->
   <div class="ambient" aria-hidden="true">
     <div class="ambient__orb ambient__orb--one"></div>
     <div class="ambient__orb ambient__orb--two"></div>
     <canvas id="bg-canvas" class="bg-canvas"></canvas>
   </div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- Top scroll progress hairline -->
+  <!-- Scroll Progress Line -->
   <div class="scroll-rail" aria-hidden="true">
     <div class="scroll-rail__bar" id="scroll-progress"></div>
   </div>
 
-  <!-- Editorial cursor (fine pointers) -->
+  <!-- Editorial Custom Cursor (fine pointers) -->
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-badge" id="cursor-badge" aria-hidden="true">
     <span class="cursor-badge__label" id="cursor-label"></span>
   </div>
 
-  <!-- Compact mobile header -->
-  <header class="mobile-topbar">
-    <a href="#overview" class="wordmark">Ajay Mathur<span class="wordmark__dot">.</span></a>
-    <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="mobile-topbar__cta">Let’s Talk</a>
-  </header>
+  <!-- ══ FLOATING ARCHITECTURAL TOP BAR ═════════════════════════════════ -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a href="#hero" class="wordmark">Ajay Mathur<span class="wordmark__dot">.</span></a>
 
-  <div class="studio">
-
-    <!-- ════════════════════════════════════════════════════════════════════
-         LEFT STICKY EDITORIAL RAIL
-         ════════════════════════════════════════════════════════════════════ -->
-    <aside class="rail" aria-label="Profile and navigation">
-      <div class="rail__head">
-        <a href="#overview" class="wordmark">Ajay Mathur<span class="wordmark__dot">.</span></a>
-        <span class="avail"><span class="avail__dot" aria-hidden="true"></span>Available</span>
-      </div>
-
-      <div class="rail__portrait">
-        <span class="bracket bracket--tl" aria-hidden="true"></span>
-        <span class="bracket bracket--br" aria-hidden="true"></span>
-        <img
-          src="profile.png"
-          alt="Portrait of Ajay Mathur, Custom Web Engineer and Cloud Architect"
-          class="rail__img"
-          width="480"
-          height="640"
-          fetchpriority="high"
-        >
-        <div class="rail__portrait-meta">
-          <span class="rail__role">Custom Web Engineer<br>&amp; Cloud Architect</span>
-          <span class="rail__coords">28.61°N · 77.21°E</span>
-        </div>
-      </div>
-
-      <nav class="rail__nav" aria-label="Sections">
-        <a href="#overview" class="rail__link is-active" aria-current="true">
-          <span class="rail__link-num">01</span>
-          <span class="rail__link-label">Overview</span>
-          <span class="rail__link-bar" aria-hidden="true"></span>
-        </a>
-        <a href="#capabilities" class="rail__link">
-          <span class="rail__link-num">02</span>
-          <span class="rail__link-label">Capabilities</span>
-          <span class="rail__link-bar" aria-hidden="true"></span>
-        </a>
-        <a href="#work" class="rail__link">
-          <span class="rail__link-num">03</span>
-          <span class="rail__link-label">Selected Work</span>
-          <span class="rail__link-bar" aria-hidden="true"></span>
-        </a>
-        <a href="#process" class="rail__link">
-          <span class="rail__link-num">04</span>
-          <span class="rail__link-label">Process</span>
-          <span class="rail__link-bar" aria-hidden="true"></span>
-        </a>
-        <a href="#contact" class="rail__link">
-          <span class="rail__link-num">05</span>
-          <span class="rail__link-label">Contact</span>
-          <span class="rail__link-bar" aria-hidden="true"></span>
-        </a>
+      <nav class="topbar__nav" id="topbar-nav" aria-label="Primary navigation">
+        <a href="#hero" class="topbar__link is-active">Home</a>
+        <a href="#pillars" class="topbar__link">Craft</a>
+        <a href="#work" class="topbar__link">Work</a>
+        <a href="#journey" class="topbar__link">Journey</a>
+        <a href="#contact" class="topbar__link">Contact</a>
       </nav>
 
-      <div class="rail__foot">
-        <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="rail__cta" data-magnetic>
-          <span>Start a Project</span>
-          <span class="rail__cta-arrow" aria-hidden="true">↗</span>
-        </a>
-        <div class="rail__social-row">
-          <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="rail__social" aria-label="WhatsApp">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.488 2.01 14.039.989 11.996.989c-5.445 0-9.873 4.38-9.877 9.808-.002 1.76.471 3.478 1.37 4.98L2.45 21.03l4.197-1.876zm13.14-5.32c-.31-.156-1.834-.905-2.116-1.008-.28-.102-.486-.156-.69.156-.202.312-.782 1.008-.958 1.213-.177.205-.353.23-.663.074-.31-.156-1.31-.483-2.497-1.543-.923-.824-1.547-1.842-1.728-2.154-.18-.312-.02-.48.136-.635.14-.14.31-.36.467-.54.155-.18.207-.312.31-.52.103-.208.052-.39-.026-.546-.078-.156-.69-1.664-.945-2.277-.25-.598-.5-.517-.69-.527l-.59-.01c-.204 0-.537.077-.818.384-.28.307-1.074 1.05-1.074 2.56 0 1.51 1.1 2.969 1.253 3.176.153.208 2.164 3.303 5.242 4.634.733.317 1.306.507 1.75.648.736.234 1.407.2 1.936.12.59-.09 1.834-.75 2.09-1.474.256-.723.256-1.344.18-1.474-.077-.13-.28-.208-.59-.364z"/></svg>
-            WA
-          </a>
-          <a href="https://www.linkedin.com/in/ajay-mathur-03a626254/" target="_blank" rel="noopener noreferrer" class="rail__social" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            IN
-          </a>
-          <a href="mailto:mailtomathurajay@gmail.com" class="rail__social" aria-label="Email">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 014.5 3h15A2.5 2.5 0 0122 5.5v13a2.5 2.5 0 01-2.5 2.5h-15A2.5 2.5 0 012 18.5v-13zm2.1-.5L12 11.4 19.9 5H4.1zm15.9 2.2l-7.4 6a1 1 0 01-1.2 0L4 7.2V18.5c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V7.2z"/></svg>
-            Mail
-          </a>
+      <div class="topbar__right">
+        <div class="clock-pill" aria-label="Local time in New Delhi">
+          <span class="clock-pill__dot" aria-hidden="true"></span>
+          <time id="local-time">--:-- IST</time>
+          <span class="clock-pill__city">NEW DELHI</span>
         </div>
-        <div class="rail__clock">
-          <span>New Delhi, India</span>
-          <time id="local-time">--:--:-- IST</time>
-        </div>
+
+        <button type="button" class="theme-rocker" data-theme-toggle aria-label="Switch light or dark theme">
+          <span class="theme-rocker__track" aria-hidden="true">
+            <span class="theme-rocker__thumb"></span>
+          </span>
+          <span class="theme-rocker__label">LIGHT</span>
+        </button>
+
+        <button type="button" class="menu-pill" id="menu-pill" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+          <span class="menu-pill__lines" aria-hidden="true"><span></span><span></span></span>
+          <span>MENU</span>
+        </button>
       </div>
-    </aside>
+    </div>
+  </header>
 
-    <!-- ════════════════════════════════════════════════════════════════════
-         RIGHT SCROLLING EDITORIAL GALLERY
-         ════════════════════════════════════════════════════════════════════ -->
-    <main id="main" class="canvas">
+  <!-- Navigation Drawer Overlay (<dialog> for accessibility & Escape) -->
+  <dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Site navigation">
+    <div class="nav-drawer__inner">
+      <div class="nav-drawer__head">
+        <span class="wordmark">Ajay Mathur<span class="wordmark__dot">.</span></span>
+        <button type="button" class="icon-close" id="drawer-close" aria-label="Close menu" autofocus>✕</button>
+      </div>
+      <nav class="nav-drawer__links">
+        <a href="#hero" class="drawer-link"><span>01</span>Overview <em>↗</em></a>
+        <a href="#pillars" class="drawer-link"><span>02</span>Specialties <em>↗</em></a>
+        <a href="#work" class="drawer-link"><span>03</span>Selected Work <em>↗</em></a>
+        <a href="#journey" class="drawer-link"><span>04</span>Journey <em>↗</em></a>
+        <a href="#contact" class="drawer-link"><span>05</span>Contact <em>↗</em></a>
+      </nav>
+      <div class="nav-drawer__foot">
+        <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="btn-primary">Start a Project on WhatsApp ↗</a>
+        <span class="nav-drawer__meta">mailtomathurajay@gmail.com · +91 93102 82075</span>
+      </div>
+    </div>
+  </dialog>
 
-      <!-- ── 01 OVERVIEW / HERO ─────────────────────────────────────────── -->
-      <section id="overview" class="band hero" aria-labelledby="hero-heading">
-        <div class="hero__top">
-          <span class="eyebrow">Independent Web Studio · Est. 2020</span>
-          <span class="hero__stamp">Edition 2026 / IN</span>
-        </div>
+  <main id="main">
 
-        <div class="hero__body">
-          <h1 id="hero-heading" class="hero__title">
-            <span class="mask-line"><span class="mask-line__inner">I engineer</span></span>
-            <span class="mask-line"><span class="mask-line__inner hero__serif">unforgettable</span></span>
-            <span class="mask-line"><span class="mask-line__inner">custom websites<span class="hero__period">.</span></span></span>
-          </h1>
+    <!-- ══ 01 HERO STAGE (FULL-WIDTH CINEMATIC INTRO) ═════════════════════ -->
+    <section id="hero" class="hero-stage">
+      <div class="hero-sheet">
+        <div class="container hero-grid">
 
-          <div class="hero__sub">
-            <div class="rotator" aria-label="Specialties">
-              <span class="rotator__prefix">Focused on</span>
-              <span class="rotator__window">
-                <span class="rotator__track" id="rotator-track">
-                  <span class="rotator__item">Custom Web Development</span>
-                  <span class="rotator__item">Bespoke Admin Portals</span>
-                  <span class="rotator__item">Interactive Motion UI</span>
-                  <span class="rotator__item">AWS Cloud Architecture</span>
+          <!-- Left Column: Intro + Kinetic Aluminum Stack + CTAs -->
+          <div class="hero-copy">
+            <div class="status-badge">
+              <span class="status-badge__dot" aria-hidden="true"></span>
+              <span>Custom Web Developer · Delhi, India</span>
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I’m Ajay<span class="accent-dot">.</span><br>
+              <span class="hero-title__muted">I build</span>
+            </h1>
+
+            <!-- Original Tactile 3D Stacked Role Deck (click to cycle) -->
+            <button type="button" class="kinetic-deck" id="kinetic-deck" aria-label="Cycle core capability">
+              <span class="kinetic-deck__layer kinetic-deck__layer--back2" aria-hidden="true"></span>
+              <span class="kinetic-deck__layer kinetic-deck__layer--back1" aria-hidden="true"></span>
+              <span class="kinetic-deck__face" id="deck-face">
+                <span class="kinetic-deck__rivet kinetic-deck__rivet--tl" aria-hidden="true"></span>
+                <span class="kinetic-deck__rivet kinetic-deck__rivet--tr" aria-hidden="true"></span>
+                <span class="kinetic-deck__rivet kinetic-deck__rivet--bl" aria-hidden="true"></span>
+                <span class="kinetic-deck__rivet kinetic-deck__rivet--br" aria-hidden="true"></span>
+                <span class="kinetic-deck__label" id="deck-label">Custom Websites</span>
+                <span class="kinetic-deck__meta">
+                  <span id="deck-count">01 / 07</span>
+                  <span class="kinetic-deck__cycle" aria-hidden="true">TAP ↻</span>
                 </span>
               </span>
-            </div>
-            <p class="hero__lead">
-              For over five years I have partnered with universities, luxury travel houses, and ambitious enterprises to design and build bespoke, high-speed websites — from clean custom frontends and scalable PHP &amp; MySQL platforms to auto-scaling cloud infrastructure engineered for real growth.
+            </button>
+
+            <p class="hero-lead">
+              With 4+ years of experience — including high-traffic university pages at <strong>Collegedunia</strong> and ongoing client builds — I deliver custom websites, Shopify &amp; CRM-ready lead flows, Technical SEO, and AWS, Linux &amp; Docker hosting, highlighted by <strong>Arya College Jaipur (99 Mobile PageSpeed · 1.7s LCP)</strong>.
             </p>
+
+            <div class="hero-actions">
+              <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="btn-hire" data-magnetic>
+                <span>Hire Me</span>
+                <span class="btn-hire__circle" aria-hidden="true">→</span>
+              </a>
+              <a href="#work" class="btn-ghost" data-magnetic>
+                <span>See My Work</span>
+              </a>
+            </div>
           </div>
 
-          <div class="hero__actions">
-            <a href="#work" class="btn-primary" data-magnetic>
-              <span>Explore Selected Work</span>
-              <span class="btn-primary__icon" aria-hidden="true">↗</span>
-            </a>
-            <a href="#contact" class="btn-text">
-              <span>Discuss your project</span>
-              <span aria-hidden="true">↓</span>
-            </a>
+          <!-- Right Column: 3D Tilt Portrait Pedestal + Profile Card Trigger -->
+          <div class="hero-visual">
+            <div class="portrait-pedestal" id="portrait-pedestal">
+              <div class="portrait-pedestal__glow" aria-hidden="true"></div>
+              <div class="portrait-frame">
+                <span class="corner corner--tl" aria-hidden="true"></span>
+                <span class="corner corner--tr" aria-hidden="true"></span>
+                <span class="corner corner--bl" aria-hidden="true"></span>
+                <span class="corner corner--br" aria-hidden="true"></span>
+                <img
+                  src="profile.png"
+                  alt="Ajay Mathur — Custom Web Developer and Technical SEO Specialist"
+                  class="portrait-frame__img"
+                  width="540"
+                  height="680"
+                  fetchpriority="high"
+                >
+                <div class="portrait-frame__overlay">
+                  <span class="portrait-frame__coords">28.6139° N · 77.2090° E</span>
+                  <span class="portrait-frame__tag">99 PAGESPEED</span>
+                </div>
+              </div>
+
+              <button type="button" class="ability-pill" id="pass-trigger" data-magnetic>
+                <span class="ability-pill__spark" aria-hidden="true">⌘</span>
+                <span>My Profile Card</span>
+                <span class="ability-pill__arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
           </div>
+
         </div>
 
-        <div class="hero__ledger" aria-label="Key milestones">
-          <div class="metric">
-            <span class="metric__val" data-count="5" data-pad="2" data-suffix="+" data-final="05+">05+</span>
-            <span class="metric__label">Years<br>Experience</span>
+        <!-- Bottom Hero Telemetry Strip -->
+        <div class="container hero-telemetry">
+          <div class="telemetry-item">
+            <strong data-count="46" data-suffix="+" data-final="46+">46+</strong>
+            <span>CUSTOM BUILDS · 99 MOBILE PAGESPEED</span>
           </div>
-          <div class="metric">
-            <span class="metric__val" data-count="46" data-suffix="+" data-final="46+">46+</span>
-            <span class="metric__label">Custom Builds<br>Delivered</span>
+          <div class="telemetry-item">
+            <strong data-count="4" data-pad="2" data-suffix="+" data-final="04+">04+</strong>
+            <span>YEARS EXPERIENCE · RHCE · RHCSA</span>
           </div>
-          <div class="metric">
-            <span class="metric__val" data-count="99.9" data-decimals="1" data-suffix="%" data-final="99.9%">99.9%</span>
-            <span class="metric__label">Uptime Cloud<br>Architecture</span>
-          </div>
-          <div class="metric">
-            <span class="metric__val" data-count="1.2" data-decimals="1" data-prefix="<" data-suffix="s" data-final="<1.2s">&lt;1.2s</span>
-            <span class="metric__label">Target Page<br>Load Time</span>
-          </div>
+          <a href="#pillars" class="telemetry-scroll">
+            <span>Scroll to explore</span>
+            <span class="telemetry-scroll__arrow" aria-hidden="true">↓</span>
+          </a>
         </div>
-      </section>
-
-      <!-- ── 02 KINETIC MARQUEE RIBBON ──────────────────────────────────── -->
-      <div class="marquee-band" id="marquee-band">
-        <div class="marquee__viewport" aria-hidden="true">
-          <div class="marquee__track">
-            <span class="marquee__item"><b>Custom</b> Website Development <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>Bespoke</b> UI &amp; Motion <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>Full-Stack</b> PHP &amp; MySQL <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>AWS</b> Cloud Infrastructure <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>Core Web Vitals</b> 95+ <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>Technical</b> SEO Systems <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>Zero-Downtime</b> Migrations <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>Custom</b> Website Development <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>Bespoke</b> UI &amp; Motion <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>Full-Stack</b> PHP &amp; MySQL <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>AWS</b> Cloud Infrastructure <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>Core Web Vitals</b> 95+ <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>Technical</b> SEO Systems <span class="marquee__gem">◆</span></span>
-            <span class="marquee__item"><b>Zero-Downtime</b> Migrations <span class="marquee__gem">◆</span></span>
-          </div>
-        </div>
-        <button type="button" class="marquee__toggle" id="marquee-toggle" aria-label="Pause scrolling skills ribbon">Pause</button>
       </div>
+    </section>
 
-      <!-- ── 03 CAPABILITIES INTERACTIVE LEDGER ─────────────────────────── -->
-      <section id="capabilities" class="band capabilities" aria-labelledby="cap-heading">
-        <div class="band-head reveal">
+    <!-- ══ 02 INTERACTIVE PILLAR MONOLITHS ("WHERE CRAFT TAKES SHAPE") ═════ -->
+    <section id="pillars" class="section pillars-section">
+      <div class="container">
+        <div class="section-head reveal">
           <div>
-            <span class="eyebrow">02 / Capabilities</span>
-            <h2 id="cap-heading" class="band-title">Built with <em>precision</em><br>from pixel to server.</h2>
+            <span class="eyebrow">01 / Core Disciplines</span>
+            <h2 class="section-title">Precision happens <span>inside the stack.</span></h2>
           </div>
-          <p class="band-note">Click any discipline to inspect deliverables, architecture approach, and production stack.</p>
+          <p class="section-sub">Four engineering pillars powering fast, conversion-focused websites and resilient cloud systems. Select any pillar to filter live builds.</p>
         </div>
 
-        <div class="cap-list reveal">
+        <div class="monoliths-grid reveal">
 
-          <article class="cap-item is-open">
-            <button type="button" class="cap-trigger" aria-expanded="true" data-cursor="TOGGLE">
-              <span class="cap-num">01</span>
-              <span class="cap-name">Custom Website Development</span>
-              <span class="cap-summary">Bespoke, conversion-led websites built cleanly from the ground up.</span>
-              <span class="cap-icon" aria-hidden="true"></span>
-            </button>
-            <div class="cap-panel">
-              <div class="cap-panel__inner">
-                <div class="cap-panel__content">
-                  <div>
-                    <p class="cap-detail">Every layout is tailored to your brand identity and business goals — zero recycled templates, zero bloated scripts. Engineered for crisp responsiveness across desktop, tablet, and mobile devices.</p>
-                    <div class="cap-tags">
-                      <span class="chip">Semantic HTML5</span>
-                      <span class="chip">Modern CSS</span>
-                      <span class="chip">Vanilla JS</span>
-                      <span class="chip">Mobile-First</span>
-                    </div>
-                  </div>
-                  <ul class="cap-deliverables">
-                    <li>Brand-specific UI &amp; typography system</li>
-                    <li>High-converting landing pages &amp; lead funnels</li>
-                    <li>Accessibility &amp; cross-browser QA</li>
-                  </ul>
-                </div>
+          <button type="button" class="monolith monolith--cobalt" data-jump-filter="education" data-cursor="EXPLORE">
+            <div class="monolith__chrome">
+              <span class="monolith__dots"><i></i><i></i><i></i></span>
+              <span class="monolith__num">01</span>
+            </div>
+            <div class="monolith__stage">
+              <div class="monolith__preview">
+                <img src="images/projects/aryacollege.jpg" alt="University and education web portal preview" width="500" height="312" loading="lazy">
               </div>
             </div>
-          </article>
+            <div class="monolith__foot">
+              <h3 class="monolith__title">Education &amp; Campus Portals</h3>
+              <p class="monolith__desc">High-traffic admissions funnels — including 99 Mobile PageSpeed at Arya College.</p>
+              <span class="monolith__link">5 Live Portals →</span>
+            </div>
+          </button>
 
-          <article class="cap-item">
-            <button type="button" class="cap-trigger" aria-expanded="false" data-cursor="TOGGLE">
-              <span class="cap-num">02</span>
-              <span class="cap-name">Interactive UI &amp; Motion Craft</span>
-              <span class="cap-summary">Smooth choreography and micro-interactions that elevate perception.</span>
-              <span class="cap-icon" aria-hidden="true"></span>
-            </button>
-            <div class="cap-panel">
-              <div class="cap-panel__inner">
-                <div class="cap-panel__content">
-                  <div>
-                    <p class="cap-detail">Tactile scroll narratives, compositor-only 60fps transitions, magnetic controls, and responsive state changes that feel intentional and effortless — always respecting reduced-motion preferences.</p>
-                    <div class="cap-tags">
-                      <span class="chip">60fps Motion</span>
-                      <span class="chip">Scroll Choreography</span>
-                      <span class="chip">Micro-UX</span>
-                    </div>
-                  </div>
-                  <ul class="cap-deliverables">
-                    <li>Custom entrance &amp; scroll-linked animations</li>
-                    <li>Interactive galleries, filters &amp; dialogs</li>
-                    <li>Smooth mobile gesture polish</li>
-                  </ul>
-                </div>
+          <button type="button" class="monolith monolith--cyan" data-jump-filter="travel" data-cursor="EXPLORE">
+            <div class="monolith__chrome">
+              <span class="monolith__dots"><i></i><i></i><i></i></span>
+              <span class="monolith__num">02</span>
+            </div>
+            <div class="monolith__stage">
+              <div class="monolith__preview">
+                <img src="images/projects/happilyasia.jpg" alt="Luxury travel and booking platform preview" width="500" height="312" loading="lazy">
               </div>
             </div>
-          </article>
+            <div class="monolith__foot">
+              <h3 class="monolith__title">Travel &amp; Booking Engines</h3>
+              <p class="monolith__desc">Custom itinerary builds, CRM lead integration &amp; high-intent tour funnels.</p>
+              <span class="monolith__link">4 Live Platforms →</span>
+            </div>
+          </button>
 
-          <article class="cap-item">
-            <button type="button" class="cap-trigger" aria-expanded="false" data-cursor="TOGGLE">
-              <span class="cap-num">03</span>
-              <span class="cap-name">Bespoke CMS &amp; Admin Portals</span>
-              <span class="cap-summary">Clean content dashboards built so teams manage sites effortlessly.</span>
-              <span class="cap-icon" aria-hidden="true"></span>
-            </button>
-            <div class="cap-panel">
-              <div class="cap-panel__inner">
-                <div class="cap-panel__content">
-                  <div>
-                    <p class="cap-detail">Custom editorial workflows, modular page blocks, inquiry tracking, and e-commerce management designed around how your team actually works — without needing a developer for daily edits.</p>
-                    <div class="cap-tags">
-                      <span class="chip">Modular CMS</span>
-                      <span class="chip">Admin Dashboards</span>
-                      <span class="chip">Lead Routing</span>
-                    </div>
-                  </div>
-                  <ul class="cap-deliverables">
-                    <li>Role-based content &amp; media panels</li>
-                    <li>Structured course, tour &amp; catalog managers</li>
-                    <li>CRM, WhatsApp &amp; email lead automation</li>
-                  </ul>
-                </div>
+          <button type="button" class="monolith monolith--indigo" data-jump-filter="corporate" data-cursor="EXPLORE">
+            <div class="monolith__chrome">
+              <span class="monolith__dots"><i></i><i></i><i></i></span>
+              <span class="monolith__num">03</span>
+            </div>
+            <div class="monolith__stage">
+              <div class="monolith__preview">
+                <img src="images/projects/ajmdisposal.jpg" alt="Enterprise and corporate web platform preview" width="500" height="312" loading="lazy">
               </div>
             </div>
-          </article>
+            <div class="monolith__foot">
+              <h3 class="monolith__title">Corporate, Shopify &amp; Brand UI</h3>
+              <p class="monolith__desc">Custom business websites, Shopify support, architectural showcases &amp; B2B quote flows.</p>
+              <span class="monolith__link">2 Live Brands →</span>
+            </div>
+          </button>
 
-          <article class="cap-item">
-            <button type="button" class="cap-trigger" aria-expanded="false" data-cursor="TOGGLE">
-              <span class="cap-num">04</span>
-              <span class="cap-name">Full-Stack PHP &amp; MySQL Apps</span>
-              <span class="cap-summary">Fast, maintainable web apps, booking engines, and custom APIs.</span>
-              <span class="cap-icon" aria-hidden="true"></span>
-            </button>
-            <div class="cap-panel">
-              <div class="cap-panel__inner">
-                <div class="cap-panel__content">
-                  <div>
-                    <p class="cap-detail">Lightweight custom backends built with modern PHP 8 and normalized MySQL schemas — ideal for travel booking portals, institutional directories, customer forms, and custom business logic.</p>
-                    <div class="cap-tags">
-                      <span class="chip">PHP 8</span>
-                      <span class="chip">MySQL</span>
-                      <span class="chip">REST APIs</span>
-                      <span class="chip">Security</span>
-                    </div>
-                  </div>
-                  <ul class="cap-deliverables">
-                    <li>Custom booking &amp; quote-estimation flows</li>
-                    <li>Prepared statements &amp; input hardening</li>
-                    <li>Third-party payment &amp; webhook integrations</li>
-                  </ul>
-                </div>
+          <button type="button" class="monolith monolith--emerald" data-open-pass data-cursor="INSPECT">
+            <div class="monolith__chrome">
+              <span class="monolith__dots"><i></i><i></i><i></i></span>
+              <span class="monolith__num">04</span>
+            </div>
+            <div class="monolith__stage monolith__stage--stack">
+              <div class="stack-telemetry">
+                <div class="stack-row"><span>Mobile PageSpeed</span><b>99 / 100</b></div>
+                <div class="stack-row"><span>LCP Tuned (3.4s →)</span><b>1.7s</b></div>
+                <div class="stack-row"><span>AWS · Linux · Docker</span><b>OPS</b></div>
+                <div class="stack-row"><span>Shopify · Tech SEO</span><b>GROWTH</b></div>
               </div>
             </div>
-          </article>
-
-          <article class="cap-item">
-            <button type="button" class="cap-trigger" aria-expanded="false" data-cursor="TOGGLE">
-              <span class="cap-num">05</span>
-              <span class="cap-name">AWS Cloud &amp; Server Architecture</span>
-              <span class="cap-summary">Resilient infrastructure engineered for peak traffic &amp; zero downtime.</span>
-              <span class="cap-icon" aria-hidden="true"></span>
-            </button>
-            <div class="cap-panel">
-              <div class="cap-panel__inner">
-                <div class="cap-panel__content">
-                  <div>
-                    <p class="cap-detail">From single hardened Linux instances to load-balanced auto-scaling university architectures on AWS — configured for speed, security, automated recovery, and predictable hosting costs.</p>
-                    <div class="cap-tags">
-                      <span class="chip">AWS EC2 / ALB</span>
-                      <span class="chip">Auto-Scaling</span>
-                      <span class="chip">CloudFront CDN</span>
-                      <span class="chip">Linux / Nginx</span>
-                    </div>
-                  </div>
-                  <ul class="cap-deliverables">
-                    <li>Nginx, SSL, DNS &amp; firewall hardening</li>
-                    <li>Zero-downtime server migrations</li>
-                    <li>Peak admission &amp; campaign load readiness</li>
-                  </ul>
-                </div>
-              </div>
+            <div class="monolith__foot">
+              <h3 class="monolith__title">Speed, SEO &amp; Cloud Ops</h3>
+              <p class="monolith__desc">Core Web Vitals tuning, technical SEO, AWS &amp; Linux/Docker hosting.</p>
+              <span class="monolith__link">Open Profile Card →</span>
             </div>
-          </article>
-
-          <article class="cap-item">
-            <button type="button" class="cap-trigger" aria-expanded="false" data-cursor="TOGGLE">
-              <span class="cap-num">06</span>
-              <span class="cap-name">Performance, SEO &amp; Care</span>
-              <span class="cap-summary">Core Web Vitals tuning, schema markup &amp; dependable ongoing support.</span>
-              <span class="cap-icon" aria-hidden="true"></span>
-            </button>
-            <div class="cap-panel">
-              <div class="cap-panel__inner">
-                <div class="cap-panel__content">
-                  <div>
-                    <p class="cap-detail">I audit assets, caching headers, database queries, and crawl structure to push real-world speed and search visibility higher — backed by automated backups and responsive maintenance.</p>
-                    <div class="cap-tags">
-                      <span class="chip">Core Web Vitals</span>
-                      <span class="chip">Schema SEO</span>
-                      <span class="chip">Backups</span>
-                      <span class="chip">24/7 Care</span>
-                    </div>
-                  </div>
-                  <ul class="cap-deliverables">
-                    <li>Image compression, caching &amp; bundle tuning</li>
-                    <li>Structured data &amp; Google Search readiness</li>
-                    <li>Uptime monitoring &amp; rapid issue fixes</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </article>
+          </button>
 
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ── 04 SELECTED WORK GALLERY ───────────────────────────────────── -->
-      <section id="work" class="band work" aria-labelledby="work-heading">
-        <div class="band-head reveal">
+    <!-- ══ 03 KINETIC MARQUEE RIBBON ═══════════════════════════════════════ -->
+    <div class="marquee-band" id="marquee-band">
+      <div class="marquee__viewport" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="marquee__item"><b>Custom</b> Website Development <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>Core Web Vitals</b> 99 Mobile <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>LCP Reduced</b> 3.4s → 1.7s <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>Technical</b> SEO Architecture <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>Shopify</b> Store Management <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>CRM &amp; Lead</b> Form Integrations <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>AWS, Linux &amp;</b> Docker Hosting <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>Custom</b> Website Development <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>Core Web Vitals</b> 99 Mobile <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>LCP Reduced</b> 3.4s → 1.7s <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>Technical</b> SEO Architecture <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>Shopify</b> Store Management <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>CRM &amp; Lead</b> Form Integrations <span class="marquee__gem">◆</span></span>
+          <span class="marquee__item"><b>AWS, Linux &amp;</b> Docker Hosting <span class="marquee__gem">◆</span></span>
+        </div>
+      </div>
+      <button type="button" class="marquee__toggle" id="marquee-toggle" aria-label="Pause scrolling capabilities ribbon">Pause</button>
+    </div>
+
+    <!-- ══ 04 SELECTED WORK SHOWCASE (ARYA COLLEGE FLAGSHIP) ═══════════════ -->
+    <section id="work" class="section work-section">
+      <div class="container">
+        <div class="section-head reveal">
           <div>
-            <span class="eyebrow">03 / Selected Work</span>
-            <h2 id="work-heading" class="band-title">Shipped for <em>real brands</em><br>across three sectors.</h2>
+            <span class="eyebrow">02 / Selected Work</span>
+            <h2 class="section-title">Shipped for <span>ambitious brands.</span></h2>
           </div>
 
-          <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects by industry">
+          <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects by category">
             <div class="filter-pill-bg" id="filter-pill-bg" aria-hidden="true"></div>
             <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All <span>11</span></button>
-            <button type="button" class="filter-btn" data-filter="travel" aria-pressed="false">Travel <span>04</span></button>
             <button type="button" class="filter-btn" data-filter="education" aria-pressed="false">Education <span>05</span></button>
+            <button type="button" class="filter-btn" data-filter="travel" aria-pressed="false">Travel <span>04</span></button>
             <button type="button" class="filter-btn" data-filter="corporate" aria-pressed="false">Corporate <span>02</span></button>
           </div>
         </div>
@@ -436,13 +362,13 @@
           <article class="project-card project-card--featured reveal"
             data-category="education"
             data-title="Arya College Jaipur"
-            data-badge="Higher Education"
+            data-badge="Higher Education · Flagship"
             data-url="https://aryacollege.org"
             data-img="images/projects/aryacollege.jpg"
-            data-desc="Multi-department higher education portal featuring streamlined program discovery, NAAC A+ ranking highlights, and high-throughput admission inquiry workflows."
-            data-stack="Custom Web Portal · Lead Engine · Speed Tuning">
+            data-desc="End-to-end website maintenance, page updates, speed optimization, and technical support for Arya College Jaipur — achieving a 99 Mobile PageSpeed score and reducing LCP from 3.4s to 1.7s."
+            data-stack="Mobile PageSpeed 99 · LCP 3.4s → 1.7s · Maintenance &amp; Tech Support">
             <a href="https://aryacollege.org" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
-              <span class="project-card__flag">Flagship Build</span>
+              <span class="project-card__flag">Flagship · 99 PageSpeed</span>
               <img src="images/projects/aryacollege.jpg" alt="Arya College Jaipur education website screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
             </a>
             <div class="project-card__body">
@@ -452,8 +378,8 @@
                   <span class="project-card__cat">Higher Education</span>
                 </div>
                 <h3 class="project-card__title">Arya College Jaipur</h3>
-                <p class="project-card__desc">High-traffic campus portal with integrated admission inquiry, NAAC A+ highlights &amp; student lead flows.</p>
-                <p class="project-card__stack">Custom Web Portal · Lead Engine · Speed Tuning</p>
+                <p class="project-card__desc">Flagship campus portal with speed overhaul &amp; technical maintenance — lifting Mobile PageSpeed to 99 and cutting LCP from 3.4s to 1.7s.</p>
+                <p class="project-card__stack">99 Mobile Score · 1.7s LCP · Ongoing Care</p>
               </div>
               <div class="project-card__foot">
                 <a href="https://aryacollege.org" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
@@ -496,11 +422,11 @@
             data-category="travel"
             data-title="MountMonks"
             data-badge="Youth Travel"
-            data-url="https://mountmonks.in"
+            data-url="https://mountmonks.com"
             data-img="images/projects/mountmonks.jpg"
-            data-desc="High-energy backpacking and international expedition platform engineered for fast mobile browsing, organic search growth, and instant quote conversions."
-            data-stack="Custom Theme · Performance SEO · Quote Funnel">
-            <a href="https://mountmonks.in" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
+            data-desc="Backpacking and international group tour platform built with ongoing maintenance, high-intent lead forms, CRM integration, and fast mobile quote conversions."
+            data-stack="Web Development · CRM Integration · Lead Forms · Maintenance">
+            <a href="https://mountmonks.com" target="_blank" rel="noopener noreferrer" class="project-card__media" data-cursor="VIEW">
               <img src="images/projects/mountmonks.jpg" alt="MountMonks adventure travel platform screenshot" class="project-card__img" width="1000" height="625" loading="lazy">
             </a>
             <div class="project-card__body">
@@ -510,11 +436,11 @@
                   <span class="project-card__cat">Youth Travel</span>
                 </div>
                 <h3 class="project-card__title">MountMonks</h3>
-                <p class="project-card__desc">Backpacking &amp; expedition platform tuned for organic search and instant quote capture.</p>
-                <p class="project-card__stack">Custom Theme · Technical SEO · Lead UX</p>
+                <p class="project-card__desc">Group travel platform with custom development, ongoing maintenance, lead forms &amp; CRM integration.</p>
+                <p class="project-card__stack">Web Dev · CRM Integration · Lead UX</p>
               </div>
               <div class="project-card__foot">
-                <a href="https://mountmonks.in" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
+                <a href="https://mountmonks.com" target="_blank" rel="noopener noreferrer" class="project-card__link">Visit live site <span aria-hidden="true">↗</span></a>
                 <button type="button" class="project-card__preview" data-preview>Quick view</button>
               </div>
             </div>
@@ -568,7 +494,7 @@
                   <span class="project-card__cat">Architecture</span>
                 </div>
                 <h3 class="project-card__title">Kumar Architects</h3>
-                <p class="project-card__desc">Dark editorial architecture monograph showcasing residential &amp; commercial interiors.</p>
+                <p class="project-card__desc">Architectural monograph showcasing residential &amp; commercial interiors.</p>
                 <p class="project-card__stack">CSS Grid · Custom Architecture UI</p>
               </div>
               <div class="project-card__foot">
@@ -626,7 +552,7 @@
                   <span class="project-card__cat">Bespoke Travel</span>
                 </div>
                 <h3 class="project-card__title">Happily Asia</h3>
-                <p class="project-card__desc">Luxury itinerary &amp; express visa platform with a high-conversion private consultation funnel crafted for rapid lead capture.</p>
+                <p class="project-card__desc">Luxury itinerary &amp; express visa platform with a high-conversion private consultation funnel.</p>
                 <p class="project-card__stack">Custom PHP · Bootstrap 5 · BEM Architecture</p>
               </div>
               <div class="project-card__foot">
@@ -753,124 +679,205 @@
           </article>
 
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ── 05 PROCESS TIMELINE ────────────────────────────────────────── -->
-      <section id="process" class="band process" aria-labelledby="process-heading">
-        <div class="band-head reveal">
-          <div>
-            <span class="eyebrow">04 / Process</span>
-            <h2 id="process-heading" class="band-title">From first message<br>to <em>production launch.</em></h2>
+    <!-- ══ 05 INTERACTIVE ODOMETER JOURNEY & PROCESS ══════════════════════ -->
+    <section id="journey" class="section journey-section">
+      <div class="journey-grid-bg" aria-hidden="true"></div>
+      <div class="container journey-layout">
+
+        <!-- Sticky Left: Giant Rolling Year Odometer + Verified Credentials -->
+        <aside class="journey-sticky reveal">
+          <span class="eyebrow">03 / Experience &amp; Story</span>
+          <h2 class="section-title">4+ years of <span>shipping at scale.</span></h2>
+
+          <div class="odometer-card">
+            <span class="odometer-card__tag" id="odo-period">FEB 2025 – PRESENT</span>
+            <div class="odometer-year" aria-live="polite">
+              <span class="odometer-fixed">20</span>
+              <span class="odometer-col">
+                <span class="odometer-reel" id="odo-tens">
+                  <span>2</span><span>2</span><span>1</span>
+                </span>
+              </span>
+              <span class="odometer-col">
+                <span class="odometer-reel" id="odo-ones">
+                  <span>6</span><span>2</span><span>6</span>
+                </span>
+              </span>
+            </div>
+            <div class="odometer-bar">
+              <span class="odometer-bar__fill" id="odo-bar"></span>
+            </div>
+            <div class="odometer-foot">
+              <span id="odo-step">01 / 03</span>
+              <span id="odo-label">Client Engagements</span>
+            </div>
           </div>
-          <p class="band-note">A transparent four-stage workflow that keeps timelines crisp, quality uncompromising, and zero surprises at launch.</p>
+
+          <div class="creds-card" aria-label="Certifications, Training and Education">
+            <span class="creds-card__head">CREDENTIALS, TRAINING &amp; EDUCATION</span>
+            <ul class="creds-list">
+              <li>
+                <span class="creds-badge">RHCE</span>
+                <div>
+                  <strong>Red Hat Certified Engineer (RHCE)</strong>
+                  <span>&amp; RHCSA — Red Hat Linux Systems</span>
+                </div>
+              </li>
+              <li>
+                <span class="creds-badge">AWS</span>
+                <div>
+                  <strong>AWS Solutions Architect (SAA-C03) Training</strong>
+                  <span>Udemy Coursework · Issued Feb 2026</span>
+                </div>
+              </li>
+              <li>
+                <span class="creds-badge">BCA</span>
+                <div>
+                  <strong>Bachelor of Computer Applications (BCA)</strong>
+                  <span>ITS Ghaziabad · Aug 2013 – Aug 2016</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Right: Scroll-Filling Vertical Timeline -->
+        <div class="journey-timeline" id="journey-timeline">
+          <div class="journey-line" aria-hidden="true">
+            <div class="journey-line__fill" id="journey-fill"></div>
+          </div>
+
+          <article class="milestone reveal" data-era="FEB 2025 – PRESENT" data-label="Client Engagements">
+            <span class="milestone__dot" aria-hidden="true"></span>
+            <span class="milestone__year">FEB 2025 — PRESENT · DELHI, INDIA</span>
+            <h3 class="milestone__title">Web Developer — Client Engagements</h3>
+            <p class="milestone__desc">Delivering custom website development, maintenance, technical SEO, Shopify support, and AWS / Linux / Docker hosting — featuring <strong>Arya College Jaipur</strong> (Mobile PageSpeed 99, LCP improved from 3.4s to 1.7s) and <strong>MountMonks</strong> (lead forms &amp; CRM integration).</p>
+            <div class="milestone__tags">
+              <span class="chip">Mobile Score 99</span>
+              <span class="chip">CRM &amp; Lead Flows</span>
+              <span class="chip">Shopify &amp; SEO</span>
+              <span class="chip">AWS · Linux · Docker</span>
+            </div>
+          </article>
+
+          <article class="milestone reveal" data-era="APR 2022 – JAN 2025" data-label="Collegedunia">
+            <span class="milestone__dot" aria-hidden="true"></span>
+            <span class="milestone__year">APR 2022 — JAN 2025 · GURUGRAM, HARYANA</span>
+            <h3 class="milestone__title">Web Developer — Collegedunia (Full-Time)</h3>
+            <p class="milestone__desc">Built and maintained large-scale college and university web pages on-site using modular page systems and custom fields. Executed rapid content updates, Core Web Vitals speed tuning, technical SEO improvements, lead-form fixes, and direct sales-team website support.</p>
+            <div class="milestone__tags">
+              <span class="chip">University Portals</span>
+              <span class="chip">Technical SEO</span>
+              <span class="chip">Speed &amp; Lead Ops</span>
+            </div>
+          </article>
+
+          <article class="milestone reveal" data-era="AUG 2013 – AUG 2016" data-label="ITS Ghaziabad">
+            <span class="milestone__dot" aria-hidden="true"></span>
+            <span class="milestone__year">AUG 2013 — AUG 2016 · GHAZIABAD · FOUNDATIONS</span>
+            <h3 class="milestone__title">BCA &amp; Systems Foundations — ITS Ghaziabad</h3>
+            <p class="milestone__desc">Completed Bachelor of Computer Applications at Institute of Technology and Science (ITS), building the computer science and Red Hat Linux foundation (RHCE &amp; RHCSA) powering my audit-driven QA workflow from local testing to verified live launches.</p>
+            <div class="milestone__tags">
+              <span class="chip">BCA Degree</span>
+              <span class="chip">RHCE &amp; RHCSA</span>
+              <span class="chip">QA &amp; Audit Workflow</span>
+            </div>
+          </article>
         </div>
 
-        <div class="timeline" id="process-timeline">
-          <div class="timeline__progress" id="timeline-progress" aria-hidden="true"></div>
+      </div>
+    </section>
 
-          <article class="step reveal">
-            <span class="step__dot" aria-hidden="true"></span>
-            <div>
-              <span class="step__num">Step 01 · Day 1–2</span>
-              <h3 class="step__title">Discovery &amp; Architecture</h3>
-            </div>
-            <p class="step__desc">We align on your audience, revenue goal, feature scope, and technical architecture — delivering a clear roadmap and fixed timeline within 24 hours.</p>
-          </article>
+    <!-- ══ 06 CLOSING ELEVATED DARK SHEET FOOTER ═══════════════════════════ -->
+    <footer id="contact" class="footer-stage">
+      <!-- Interactive Status Console Pill -->
+      <div class="console-anchor">
+        <button type="button" class="studio-console" id="studio-console" aria-label="Ping Ajay Mathur on WhatsApp">
+          <span class="studio-console__ring" aria-hidden="true"></span>
+          <span class="studio-console__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="studio-console__text" id="console-text">AJAY MATHUR · ONLINE · PING</span>
+        </button>
+      </div>
 
-          <article class="step reveal">
-            <span class="step__dot" aria-hidden="true"></span>
-            <div>
-              <span class="step__num">Step 02 · Design Direction</span>
-              <h3 class="step__title">Visual Craft &amp; Interaction</h3>
-            </div>
-            <p class="step__desc">Bespoke typography, cohesive color language, responsive hierarchy, and motion choreography crafted specifically for your brand — never a generic template.</p>
-          </article>
-
-          <article class="step reveal">
-            <span class="step__dot" aria-hidden="true"></span>
-            <div>
-              <span class="step__num">Step 03 · Build &amp; QA</span>
-              <h3 class="step__title">Custom Engineering</h3>
-            </div>
-            <p class="step__desc">Clean semantic frontend, bespoke backend or CMS workflows, Core Web Vitals optimization, SEO schema, and thorough cross-device testing.</p>
-          </article>
-
-          <article class="step reveal">
-            <span class="step__dot" aria-hidden="true"></span>
-            <div>
-              <span class="step__num">Step 04 · Go Live</span>
-              <h3 class="step__title">Cloud Launch &amp; Care</h3>
-            </div>
-            <p class="step__desc">Zero-downtime deployment on hardened AWS or Linux servers, SSL, CDN tuning, automated backups, and dependable post-launch support.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ── 06 CONTACT & CLOSING STATEMENT ─────────────────────────────── -->
-      <section id="contact" class="band contact" aria-labelledby="contact-heading">
-        <div class="reveal">
-          <span class="eyebrow">05 / Contact</span>
-          <h2 id="contact-heading" class="contact__heading">
-            Have an ambitious idea?<br>
-            <em>Let’s make it</em> unforgettable.
+      <div class="container footer-inner">
+        <div class="footer-hero reveal">
+          <span class="status-badge status-badge--dark">
+            <span class="status-badge__dot" aria-hidden="true"></span>
+            <span>Available for Client Builds &amp; Audits · Delhi NCR</span>
+          </span>
+          <h2 class="footer-heading">
+            Need faster pages?<br>
+            <span>Book a free speed &amp; SEO audit.</span>
           </h2>
-          <p class="contact__sub">
-            Whether you need a flagship custom website, a high-speed booking platform, or resilient AWS infrastructure — send a quick note and get a practical plan within 24 hours.
-          </p>
-        </div>
-
-        <div class="contact-rows reveal">
-          <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="contact-row" data-cursor="CHAT">
-            <span class="contact-row__label">WhatsApp</span>
-            <span class="contact-row__value">+91 93102 82075</span>
-            <span class="contact-row__actions">
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </span>
-          </a>
-
-          <div class="contact-row">
-            <span class="contact-row__label">Email</span>
-            <a href="mailto:mailtomathurajay@gmail.com" class="contact-row__value">mailtomathurajay@gmail.com</a>
-            <span class="contact-row__actions">
-              <button type="button" class="copy-btn" id="copy-email-btn" data-copy="mailtomathurajay@gmail.com">Copy</button>
-              <a href="mailto:mailtomathurajay@gmail.com" class="row-arrow" aria-label="Send email">↗</a>
-            </span>
+          <p class="footer-sub">Custom website development, ongoing care retainers, Shopify support, Core Web Vitals tuning, and AWS / Linux hosting — verified across desktop and mobile before launch.</p>
+          <div class="footer-ctas">
+            <a href="https://wa.me/919310282075?text=Hi%20Ajay%2C%20I%27d%20like%20to%20request%20a%20free%20website%20audit%20or%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn-hire" data-magnetic>
+              <span>WhatsApp for Free Audit</span>
+              <span class="btn-hire__circle" aria-hidden="true">→</span>
+            </a>
+            <button type="button" class="btn-ghost-dark" id="copy-email-btn" data-copy="mailtomathurajay@gmail.com">
+              <span>Copy Email: mailtomathurajay@gmail.com</span>
+            </button>
           </div>
-
-          <a href="https://www.linkedin.com/in/ajay-mathur-03a626254/" target="_blank" rel="noopener noreferrer" class="contact-row" data-cursor="OPEN">
-            <span class="contact-row__label">LinkedIn</span>
-            <span class="contact-row__value">linkedin.com/in/ajay-mathur</span>
-            <span class="contact-row__actions">
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </span>
-          </a>
         </div>
 
-        <footer class="colophon">
-          <span>© 2026 Ajay Mathur · Independent Web Studio</span>
-          <span>New Delhi, India · <a href="#overview">Back to top ↑</a></span>
-        </footer>
-      </section>
+        <div class="footer-cols">
+          <div>
+            <span class="footer-col__label">CAPABILITIES</span>
+            <ul>
+              <li><a href="#pillars">Custom Websites</a></li>
+              <li><a href="#pillars">Core Web Vitals (99 Mobile)</a></li>
+              <li><a href="#pillars">Shopify &amp; Technical SEO</a></li>
+              <li><a href="#pillars">AWS, Linux &amp; Docker Ops</a></li>
+            </ul>
+          </div>
+          <div>
+            <span class="footer-col__label">NAVIGATE</span>
+            <ul>
+              <li><a href="#hero">Overview</a></li>
+              <li><a href="#work">Selected Work (11)</a></li>
+              <li><a href="#journey">Experience (2022–26)</a></li>
+              <li><button type="button" class="footer-link-btn" id="footer-pass-btn">Open 3D Profile Card</button></li>
+            </ul>
+          </div>
+          <div>
+            <span class="footer-col__label">CONNECT</span>
+            <ul>
+              <li><a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer">WhatsApp: +91 93102 82075</a></li>
+              <li><a href="mailto:mailtomathurajay@gmail.com">mailtomathurajay@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/ajay-mathur-03a626254/" target="_blank" rel="noopener noreferrer">LinkedIn Profile ↗</a></li>
+            </ul>
+          </div>
+        </div>
 
-    </main>
-  </div>
+        <div class="footer-bottom">
+          <span>© 2026 Ajay Mathur · Delhi, India</span>
+          <a href="#hero" class="footer-top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
 
-  <!-- Mobile sticky WhatsApp dock -->
-  <div class="mobile-wa-bar">
-    <div class="mobile-wa-bar__info">
-      <span class="mobile-wa-bar__name">Ajay Mathur</span>
-      <span class="mobile-wa-bar__status">● Available for projects</span>
-    </div>
-    <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="mobile-wa-bar__btn">Chat on WhatsApp ↗</a>
-  </div>
+  </main>
 
-  <!-- Native case-study preview dialog (Modern Web Guidance) -->
+  <!-- Floating Back-to-Top Circle -->
+  <a href="#hero" class="float-top" id="float-top" aria-label="Scroll back to top">↑</a>
+
+  <!-- Project Quick View Modal (<dialog> with Desktop/Mobile Viewport Switcher) -->
   <dialog id="case-dialog" class="case-dialog" closedby="any" aria-labelledby="dlg-title">
     <div class="case-dialog__head">
       <span class="case-dialog__url" id="dlg-url">example.com</span>
-      <button type="button" class="case-dialog__close" id="dlg-close" aria-label="Close preview">✕</button>
+      <div class="case-dialog__controls">
+        <div class="viewport-switch" role="group" aria-label="Preview frame size">
+          <button type="button" class="viewport-switch__btn is-active" id="dlg-view-desktop" aria-pressed="true">Desktop</button>
+          <button type="button" class="viewport-switch__btn" id="dlg-view-mobile" aria-pressed="false">Mobile</button>
+        </div>
+        <button type="button" class="icon-close" id="dlg-close" aria-label="Close preview" autofocus>✕</button>
+      </div>
     </div>
-    <div class="case-dialog__media">
+    <div class="case-dialog__media" id="dlg-media">
       <img id="dlg-img" class="case-dialog__img" src="" alt="" width="1000" height="625">
     </div>
     <div class="case-dialog__body">
@@ -880,15 +887,103 @@
         <p class="case-dialog__desc" id="dlg-desc"></p>
         <p class="case-dialog__stack" id="dlg-stack"></p>
       </div>
-      <a id="dlg-live" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+      <a id="dlg-live" href="#" target="_blank" rel="noopener noreferrer" class="btn-hire">
         <span>Visit Live Site</span>
-        <span class="btn-primary__icon" aria-hidden="true">↗</span>
+        <span class="btn-hire__circle" aria-hidden="true">↗</span>
       </a>
+    </div>
+  </dialog>
+
+  <!-- Holographic 3D Interactive Profile Card Modal -->
+  <dialog id="pass-dialog" class="pass-dialog" closedby="any" aria-labelledby="pass-title">
+    <div class="pass-modal">
+      <div class="pass-modal__bar">
+        <span class="pass-modal__hint">Move to tilt · Click card or Flip button to inspect specs</span>
+        <div class="pass-modal__actions">
+          <button type="button" class="pass-flip-btn" id="pass-flip-btn">Flip Card ↻</button>
+          <button type="button" class="icon-close" id="pass-close" aria-label="Close Profile Card" autofocus>✕</button>
+        </div>
+      </div>
+
+      <div class="pass-scene">
+        <div class="studio-pass" id="studio-pass" tabindex="0" role="button" aria-label="Interactive 3D Profile Card — click to flip">
+          <div class="studio-pass__face studio-pass__face--front">
+            <div class="studio-pass__foil" aria-hidden="true"></div>
+            <div class="studio-pass__top">
+              <div>
+                <span class="studio-pass__issuer">AJAY MATHUR // PROFILE</span>
+                <span class="studio-pass__id">SPEC ID: AM-DEL-046</span>
+              </div>
+              <span class="status-badge status-badge--dark"><span class="status-badge__dot" aria-hidden="true"></span>VERIFIED</span>
+            </div>
+
+            <div class="studio-pass__profile">
+              <img src="profile.png" alt="Ajay Mathur avatar" class="studio-pass__avatar" width="68" height="68">
+              <div>
+                <h1 id="pass-title" class="studio-pass__name">Ajay Mathur</h1>
+                <p class="studio-pass__role">Custom Web Developer · SEO &amp; Cloud Ops</p>
+              </div>
+            </div>
+
+            <div class="studio-pass__meters">
+              <div class="meter">
+                <div class="meter__row"><span>Custom Web &amp; Responsive UI</span><span>96%</span></div>
+                <div class="meter__track"><span class="meter__bar" style="--val: 96%;"></span></div>
+              </div>
+              <div class="meter">
+                <div class="meter__row"><span>Core Web Vitals (Arya Mobile)</span><span>99%</span></div>
+                <div class="meter__track"><span class="meter__bar" style="--val: 99%;"></span></div>
+              </div>
+              <div class="meter">
+                <div class="meter__row"><span>Shopify · CRM · Technical SEO</span><span>94%</span></div>
+                <div class="meter__track"><span class="meter__bar" style="--val: 94%;"></span></div>
+              </div>
+              <div class="meter">
+                <div class="meter__row"><span>AWS · Linux (RHCE) · Docker</span><span>90%</span></div>
+                <div class="meter__track"><span class="meter__bar" style="--val: 90%;"></span></div>
+              </div>
+            </div>
+
+            <div class="studio-pass__foot">
+              <span>DELHI, IN · 4+ YRS · EX-COLLEGEDUNIA</span>
+              <span>TAP TO FLIP ↻</span>
+            </div>
+          </div>
+
+          <div class="studio-pass__face studio-pass__face--back">
+            <div class="studio-pass__foil" aria-hidden="true"></div>
+            <div class="studio-pass__top">
+              <span class="studio-pass__issuer">VERIFIED CREDENTIALS</span>
+              <span class="studio-pass__id">EST. 2022</span>
+            </div>
+            <p class="studio-pass__bio">
+              Ex-Collegedunia Web Developer with 4+ years building custom websites, Shopify storefronts &amp; CRM lead flows. Red Hat Certified (RHCE, RHCSA) with AWS Solutions Architect training.
+            </p>
+            <div class="studio-pass__specs">
+              <div><strong>99</strong><span>Mobile Score</span></div>
+              <div><strong>RHCE</strong><span>&amp; RHCSA</span></div>
+              <div><strong>4+ Yrs</strong><span>Experience</span></div>
+            </div>
+            <div class="studio-pass__chips">
+              <span class="chip">Custom Web Dev</span>
+              <span class="chip">Technical SEO</span>
+              <span class="chip">Core Web Vitals</span>
+              <span class="chip">Shopify</span>
+              <span class="chip">AWS / Linux / Docker</span>
+              <span class="chip">SAA-C03 Training</span>
+            </div>
+            <div class="studio-pass__foot studio-pass__foot--back">
+              <a href="https://wa.me/919310282075" target="_blank" rel="noopener noreferrer" class="btn-hire">WhatsApp Direct ↗</a>
+              <button type="button" class="btn-ghost-dark" data-copy="mailtomathurajay@gmail.com">Copy Email</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/studio.js?v=1.0.0" defer></script>
+  <script src="js/studio.js?v=5.0.0" defer></script>
 </body>
 </html>
