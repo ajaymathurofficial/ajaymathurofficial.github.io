@@ -155,13 +155,13 @@
   const deckCount = qs('#deck-count');
   if (deck && deckLabel && deckCount) {
     const roles = [
-      'Custom Websites',
-      'WordPress Systems',
+      'Custom Website Development',
+      'WordPress · Elementor Pro',
       'Shopify Storefronts',
-      'PHP Web Platforms',
-      'Managed Hosting',
-      'AWS Cloud Systems',
-      'DevOps & Speed Ops',
+      'Core Web Vitals · 100',
+      'Technical SEO & Audits',
+      'Custom PHP & ACF Pro',
+      'AWS, Linux & Docker Ops',
     ];
     let idx = 0;
     const fmt = (n) => String(n).padStart(2, '0');
@@ -542,10 +542,10 @@
       studioConsole.classList.remove('is-pinging');
       void studioConsole.offsetWidth;
       studioConsole.classList.add('is-pinging');
-      if (consoleText) consoleText.textContent = 'PING SENT · READY TO BUILD!';
+      if (consoleText) consoleText.textContent = 'PING SENT · OPENING WHATSAPP';
       showToast('Opening WhatsApp chat...');
       setTimeout(() => {
-        if (consoleText) consoleText.textContent = 'AJAY MATHUR · ONLINE · PING';
+        if (consoleText) consoleText.textContent = 'AJAY MATHUR · AVAILABLE';
         window.open('https://wa.me/919310282075', '_blank', 'noopener,noreferrer');
       }, 450);
     });
